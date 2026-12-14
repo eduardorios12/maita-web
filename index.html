@@ -366,7 +366,6 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
     <span class="sm" style="display:block;margin-top:56px">La Ruta Inmobiliaria · Radio Agricultura</span>
     <figure><blockquote>«Es un lugar donde no te vas a querer ir, que vas a querer estar para siempre.»</blockquote>
     <figcaption>Víctor Vidal, gerente general de Inmobiliaria Hacienda Lagunillas</figcaption></figure>
-    <div class="qs" id="qs"></div>
     <div class="caps">
       <article class="cap"><div class="cv"><video controls preload="none" playsinline poster="entrevista/cap1.jpg"><source src="entrevista/cap1.mp4" type="video/mp4"></video></div><span class="sm">Capítulo 1</span><h3>Frente al mar, de verdad</h3><p>«Son sitios de 5.000 metros, todos con vista al mar, es un proyecto totalmente urbanizado.»</p></article>
       <article class="cap"><div class="cv"><video controls preload="none" playsinline poster="entrevista/cap2.jpg"><source src="entrevista/cap2.mp4" type="video/mp4"></video></div><span class="sm">Capítulo 2</span><h3>Así nació un proyecto premium</h3><p>«Dijimos: aquí vamos a hacer un proyecto premium.»</p></article>
@@ -471,10 +470,7 @@ if(reduce){const h=document.querySelector('.hero video');h&&h.remove()}
 /* tour 360: iframe solo cuando la página no está dentro de otro marco */
 (()=>{const t=document.getElementById('t360');let top=false;try{top=window.top===window}catch(e){}
 if(!t||!top)return;new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){t.insertAdjacentHTML('beforeend','<iframe src="https://lanube360.com/maita/" title="Tour 360° de los sitios de Maita" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>');o.disconnect()}},{rootMargin:'400px'}).observe(t)})();
-const Q=[['No solamente es la playa, es el mar, sino que también es la naturaleza.',1244,'20:44'],
-['Este parque y este lugar te dan las ganas de explorar, de caminar, de recorrer.',1403,'23:23'],
-['Acá nosotros contamos bien la película.',1735,'28:55']];
-document.getElementById('qs').innerHTML=Q.map(([t,s,m])=>`<figure><blockquote>«${t}»</blockquote><figcaption><a href="https://www.youtube.com/watch?v=nCT2fC2BmHY&t=${s}s" target="_blank" rel="noopener">Escuchar · ${m}</a></figcaption></figure>`).join('');
+
 
 const form=document.getElementById('lead'),ok=document.getElementById('ok');
 const val=(id,test,msg)=>{const el=document.getElementById(id),e=document.getElementById('e-'+id),bad=!test(el.value.trim());el.classList.toggle('invalid',bad);el.setAttribute('aria-invalid',bad);e.textContent=bad?msg:'';return !bad};
