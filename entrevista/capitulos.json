@@ -1,0 +1,89 @@
+{
+  "fuente": {
+    "video": "La Ruta Inmobiliaria — Radio Agricultura",
+    "youtube": "https://www.youtube.com/watch?v=nCT2fC2BmHY",
+    "nota": "tiempos de tramos en el video original de YouTube (mm:ss.cc)"
+  },
+  "capitulos": [
+    {
+      "id": "cap1",
+      "video": "cap1.mp4",
+      "poster": "cap1.jpg",
+      "titulo": "Frente al mar, de verdad",
+      "frase": "Este es el último proyecto que tenemos, son sitios de 5.000 metros, todos con vista al mar, es un proyecto totalmente urbanizado.",
+      "tramos": [
+        {
+          "inicio": "20:17.80",
+          "fin": "21:04.45",
+          "inicio_s": 1217.8,
+          "fin_s": 1264.45
+        }
+      ],
+      "fundido_s": 0,
+      "duracion_s": 46.7
+    },
+    {
+      "id": "cap2",
+      "video": "cap2.mp4",
+      "poster": "cap2.jpg",
+      "titulo": "Así nació un proyecto premium",
+      "frase": "Dijimos: aquí vamos a hacer un proyecto premium.",
+      "tramos": [
+        {
+          "inicio": "21:57.22",
+          "fin": "22:51.30",
+          "inicio_s": 1317.22,
+          "fin_s": 1371.3
+        }
+      ],
+      "fundido_s": 0,
+      "duracion_s": 54.09
+    },
+    {
+      "id": "cap3",
+      "video": "cap3.mp4",
+      "poster": "cap3.jpg",
+      "titulo": "Playa y bosque nativo",
+      "frase": "Es un lugar donde no te vas a querer ir, que vas a querer estar para siempre.",
+      "tramos": [
+        {
+          "inicio": "22:52.85",
+          "fin": "24:00.85",
+          "inicio_s": 1372.85,
+          "fin_s": 1440.85
+        }
+      ],
+      "fundido_s": 0,
+      "duracion_s": 68.0
+    },
+    {
+      "id": "cap4",
+      "video": "cap4.mp4",
+      "poster": "cap4.jpg",
+      "titulo": "Un loteo que cuida la vista",
+      "frase": "No es una parcelación así como normal, es un loteo bien dirigido, bien trabajado.",
+      "tramos": [
+        {
+          "inicio": "25:40.95",
+          "fin": "25:50.60",
+          "inicio_s": 1540.95,
+          "fin_s": 1550.6
+        },
+        {
+          "inicio": "26:19.60",
+          "fin": "26:55.35",
+          "inicio_s": 1579.6,
+          "fin_s": 1615.35
+        },
+        {
+          "inicio": "27:41.33",
+          "fin": "28:05.68",
+          "inicio_s": 1661.33,
+          "fin_s": 1685.68
+        }
+      ],
+      "fundido_s": 0.3,
+      "duracion_s": 69.17
+    }
+  ]
+}
