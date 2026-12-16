@@ -196,9 +196,12 @@ summary::after{content:"+";font-size:18px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{padding-bottom:20px;color:var(--soft)}
 /* cierre y pie */
-.pvis{position:relative;margin:clamp(48px,6vw,90px) calc(-1*max(5vw,16px)) 0;height:min(92vh,62vw);min-height:420px;overflow:hidden;--p:1;clip-path:inset(0 calc((1 - var(--p))*7%) calc((1 - var(--p))*100%) calc((1 - var(--p))*7%))}
-.pvis img{position:absolute;left:0;width:100%;height:118%;top:calc((var(--p) - 1)*18% - 9%);object-fit:cover;will-change:top}
-@media (max-width:820px){.pvis{height:72vh;min-height:360px}.pvis img{object-position:80% 50%}}
+#proyecto{position:relative;isolation:isolate;overflow:hidden;--p:1;padding-bottom:clamp(260px,34vw,520px)}
+.pbg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.pbg img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;object-position:82% 50%;transform:translate3d(0,calc((var(--p) - 1)*14%),0);opacity:calc(.28 + .72*var(--p));filter:saturate(calc(.55 + .6*var(--p))) contrast(calc(.92 + .1*var(--p)));will-change:transform,opacity}
+.pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,calc(.92 - .2*var(--p))) 0%,rgba(255,255,255,calc(.8 - .25*var(--p))) 42%,rgba(255,255,255,calc(.45 - .45*var(--p))) 62%,rgba(255,255,255,0) 80%)}
+#proyecto .wrap>p,#proyecto .avail span{color:#4b5961!important}
+@media (max-width:820px){#proyecto{padding-bottom:clamp(220px,60vw,340px)}.pbg{top:38%}.pbg img{object-position:80% 50%}.pbg::after{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,calc(.75 - .3*var(--p))) 30%,rgba(255,255,255,0) 60%)}}
 .close{position:relative;color:#fff;text-align:center;isolation:isolate;min-height:clamp(360px,50vw,760px);display:flex;align-items:flex-end;justify-content:center;padding:0 max(5vw,16px) clamp(40px,5vw,72px)}
 .close>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .close::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,35,45,0) 60%,rgba(20,35,45,.35))}
@@ -332,7 +335,8 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
 
 
 
-<section class="band c" id="proyecto" style="padding-bottom:0">
+<section class="band c" id="proyecto">
+  <div class="pbg" aria-hidden="true"><img src="img/adm1.webp" alt="" decoding="async"></div>
   <div class="wrap">
     <span class="sm">60% vendido · Últimos terrenos · Entrega inmediata</span>
     <h2 style="margin-top:14px">Conecta tu vida al mar</h2>
@@ -341,7 +345,6 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
     <div class="avail">Más del 60% de los sitios ya tiene dueño<div class="bar" role="img" aria-label="Más del 60% vendido"><i></i></div><span style="color:var(--soft);font-size:13px">Te enviamos la disponibilidad actualizada</span></div>
     <div class="row" style="margin-top:34px"><a class="btn b-dark" href="#contacto">Recibir más info</a><a class="btn b-line" href="https://maita.cl/wp-content/uploads/2026/10/BM.pdf" target="_blank" rel="noopener">Ver brochure</a></div>
   </div>
-  <figure class="pvis" id="pvis" aria-hidden="true"><img src="img/adm1.webp" alt="" loading="lazy" decoding="async"></figure>
 </section>
 
 
@@ -427,6 +430,10 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
   </div>
 </section>
 
+<section class="close">
+  <img src="img/adm1.webp" alt="Aves en la orilla de Playa Las Mostazas" loading="lazy" decoding="async">
+</section>
+
 <section class="band c" id="preguntas" style="background:var(--g2)">
   <div class="wrap">
     <span class="sm">Preguntas frecuentes</span>
@@ -442,9 +449,6 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
   </div>
 </section>
 
-<section class="close">
-  <img src="img/adm1.webp" alt="Aves en la orilla de Playa Las Mostazas" loading="lazy" decoding="async">
-</section>
 </main>
 
 <footer class="band">
@@ -535,8 +539,8 @@ t.addEventListener('scroll',upd,{passive:true});t.addEventListener('keydown',e=>
 let paused=false,tm;const hold=()=>{paused=true;clearTimeout(tm);tm=setTimeout(()=>paused=false,9000)};
 ['pointerenter','touchstart','focusin'].forEach(ev=>t.addEventListener(ev,hold,{passive:true}));
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!paused&&f.classList.contains('in')&&!document.hidden)go(1)},4500);upd()})();
-(()=>{const f=document.getElementById('pvis');if(!f)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){f.style.setProperty('--p',1);return}
-let q=0;const u=()=>{q=0;const r=f.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(r.height*.95)));f.style.setProperty('--p',p.toFixed(4))};
+(()=>{const f=document.getElementById('proyecto');if(!f)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){f.style.setProperty('--p',1);return}
+let q=0;const u=()=>{q=0;const r=f.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/r.height));f.style.setProperty('--p',p.toFixed(4))};
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()})();
 </script>
 </body>
