@@ -153,7 +153,7 @@ body.big .top:not(.solid) .brand{opacity:0}
 .lead2{margin:14px auto 0;font:300 clamp(15px,1.4vw,19px) "Montserrat",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
 .t360{position:relative;margin:36px auto 0;max-width:1100px;aspect-ratio:16/9;background:#d9d4cc;overflow:hidden}
 .t360 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.t360f{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-decoration:none;isolation:isolate}.t360f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.t360f::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(20,35,45,.35)}.t360f span{font:300 clamp(14px,1.4vw,19px) Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);padding:16px 26px}
+.t360f{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-decoration:none;isolation:isolate}.t360f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}.t360f:hover img{transform:scale(1.04)}.t360f::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(20,35,45,.12)}.t360f span{font:300 clamp(14px,1.4vw,19px) Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);padding:16px 26px}
 @media (max-width:820px){.t360{aspect-ratio:4/5;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px))}}
 .panel{margin:40px auto 0;max-width:1100px}.panel img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px;margin:56px auto 0;max-width:1100px;text-align:left}
@@ -327,7 +327,7 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
     <article class="fc"><div class="fi"><img src="img/fc5.webp" alt="Ave costera en la orilla" loading="lazy"><em>03</em></div><h3>Aves marinas</h3><p>Un refugio natural frente a la costa.</p></article>
     <article class="fc"><div class="fi"><img src="img/fc6.webp" alt="Caseta de seguridad en el acceso a Maita" loading="lazy"><em>04</em></div><h3>Seguridad 24/7</h3><p>Caseta de acceso y control permanente.</p></article>
     <article class="fc"><div class="fi"><img src="img/fc2.webp" alt="Rotonda y calles de la urbanización" loading="lazy"><em>05</em></div><h3>Urbanización terminada</h3><p>Calles y accesos listos. Proyecto inaugurado.</p></article>
-    <article class="fc"><div class="fi"><img src="img/fc3.webp" alt="Loteo frente al mar y la playa, desde el aire" loading="lazy"><em>06</em></div><h3>Desde 4.000 UF</h3><p>Más del 60% vendido y entrega inmediata.</p></article>
+    <article class="fc"><div class="fi"><img src="img/urbasf.webp" alt="Calles asfaltadas del loteo frente al mar" loading="lazy"><em>06</em></div><h3>Desde 4.000 UF</h3><p>Más del 60% vendido y entrega inmediata.</p></article>
   </div>
   </div>
   <div class="fnav"><span class="fidx"><b>01</b> / 06</span><i><b id="fbar"></b></i><button type="button" id="fp" aria-label="Anterior">&larr;</button><button type="button" id="fn" aria-label="Siguiente">&rarr;</button></div>
@@ -353,10 +353,10 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
     <h2>Descubre Maita</h2>
     <div class="mos">
       <a class="tile t1" href="#atributos"><img src="img/adm2.webp" alt="" loading="lazy" decoding="async"><span>La playa</span></a>
-      <a class="tile t2" href="#contacto"><img src="img/dunas.webp" alt="" loading="lazy" decoding="async"><span>Visítanos</span></a>
-      <a class="tile t3" href="#sitios"><img src="img/s2.webp" alt="" loading="lazy" decoding="async"><span>Sitios en 360°</span></a>
+      <a class="tile t2" href="#contacto"><img src="img/flor.webp" style="object-position:72% 50%" alt="" loading="lazy" decoding="async"><span>Visítanos</span></a>
+      <a class="tile t3" href="#sitios"><img src="img/brochure.webp" alt="" loading="lazy" decoding="async"><span>Sitios en 360°</span></a>
       <a class="tile t4" href="#quienes"><img src="img/s1.webp" alt="" loading="lazy" decoding="async"><span>La entrevista</span></a>
-      <a class="tile t5" href="https://maita.cl/wp-content/uploads/2026/10/BM.pdf" target="_blank" rel="noopener"><img src="img/brochure.webp" alt="" loading="lazy" decoding="async"><span>Brochure</span></a>
+      <a class="tile t5" href="https://maita.cl/wp-content/uploads/2026/10/BM.pdf" target="_blank" rel="noopener"><img src="img/guanaq.webp" style="object-position:50% 60%" alt="" loading="lazy" decoding="async"><span>Brochure</span></a>
       <a class="tile t6" href="#preguntas"><img src="img/playaaves.webp" alt="" loading="lazy" decoding="async"><span>Preguntas</span></a>
     </div>
   </div>
@@ -368,7 +368,7 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
     <span class="sm">Últimos sitios disponibles</span>
     <h2 style="margin-top:10px">Diseña las vacaciones del resto de tu vida</h2>
     <p style="max-width:56ch;margin:18px auto 0;color:var(--soft)">Recorre los sitios en 360° y elige el tuyo.</p>
-    <div class="t360" id="t360"><a class="t360f" href="https://lanube360.com/maita/" target="_blank" rel="noopener"><img src="img/s2.webp" alt="" loading="lazy" decoding="async"><span>Ver los sitios en 360° &rarr;</span></a></div>
+    <div class="t360" id="t360"><a class="t360f" href="https://lanube360.com/maita/" target="_blank" rel="noopener"><img src="img/sunset.webp" style="object-position:50% 56%" alt="Atardecer con aves sobre el mar" loading="lazy" decoding="async"><span>Ver los sitios en 360° &rarr;</span></a></div>
     <div class="row" style="margin-top:36px"><a class="btn b-dark b-gold js-cot" href="#contacto">Cotiza hoy</a><a class="btn b-line" href="https://lanube360.com/maita/" target="_blank" rel="noopener">Abrir el tour en pantalla completa</a></div>
   </div>
 </section>
@@ -482,7 +482,7 @@ if(reduce){const h=document.querySelector('.hero video');h&&h.remove()}
 
 /* tour 360: iframe solo cuando la página no está dentro de otro marco */
 (()=>{const t=document.getElementById('t360');let top=false;try{top=window.top===window}catch(e){}
-if(!t||!top)return;new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){t.insertAdjacentHTML('beforeend','<iframe src="https://lanube360.com/maita/" title="Tour 360° de los sitios de Maita" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>');o.disconnect()}},{rootMargin:'400px'}).observe(t)})();
+if(!t||!top)return;const a=t.querySelector('.t360f');a.addEventListener('click',e=>{e.preventDefault();t.insertAdjacentHTML('beforeend','<iframe src="https://lanube360.com/maita/" title="Tour 360° de los sitios de Maita" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>');a.remove()})})();
 
 
 const form=document.getElementById('lead'),ok=document.getElementById('ok');
