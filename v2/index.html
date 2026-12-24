@@ -712,7 +712,7 @@ const load=()=>{const g=++gen,k=set,L=[],vis=new Set(),st=navigator.connection&&
  if(RM)add(N-1);else{add(0);add(N-1);for(const q of[16,8,4,2,1])if(q>=st)for(let i=0;i<N;i+=q)add(i)}
  im.fill(undefined);drawn=-1;let n=0;const nx=()=>{if(g!==gen||n>=L.length)return;const i=L[n++],e=new Image();e.decoding='async';e.onload=()=>{if(g!==gen)return;e.ok=true;if(!va&&Math.abs(i-cur)<17)drawn=-1;go();nx()};e.onerror=nx;e.src='/v2/img/vuelo/'+k+String(i).padStart(3,'0')+'.webp';im[i]=e};for(let q=0;q<6;q++)nx()};
 const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=Math.round(cv.clientWidth*r);H=Math.round(cv.clientHeight*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx.imageSmoothingQuality='high';drawn=-1}
- const k=W/H<.8?'m':'d',e=sec.querySelector('.fin'),[a,b,yb,yt]=k==='m'?[608,1080,.615,.765]:[1600,900,.655,.79]; // cierre: el botón va sobre la orilla y el título sobre el cerco
+ const k=W/H<.8?'m':'d';const e=sec.querySelector('.fin'),[a,b,yb,yt]=k==='m'?[608,1080,.615,.765]:[1600,900,.655,.79]; // cierre: el botón va sobre la orilla y el título sobre el cerco
  let q=Math.max(W/a,H/b);if(k==='m')q=Math.min(q,W/a/.94);const h=b*q,y=h>=H?(H-h)*.6:H-h;e.style.setProperty('--yb',((y+h*yb)/r).toFixed(1)+'px');e.style.setProperty('--yt',((y+h*yt)/r).toFixed(1)+'px');
  if(k!==set){set=k;if(started)load()}go()};
 new ResizeObserver(size).observe(cv);size();
