@@ -315,7 +315,11 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
 .rb h2.largo{font-size:clamp(28px,3.2vw,58px)}.largo span{display:inline-block}
 @media (max-width:820px){.rb h2.largo{font-size:clamp(20px,6.1vw,28px)}}
 .rref{opacity:0;transition:opacity .5s}.rref.on{opacity:1}
-.rb.fin{top:clamp(116px,18svh,210px)}.rb.fin h2{font-size:clamp(26px,3.05vw,54px);font-weight:300}.rfoot a{white-space:nowrap}
+/* cierre: cielo libre; el botón tapa la orilla bajo el sol y el título va en blanco sobre el cerco */
+.rb.fin{top:0;bottom:0;padding:0;color:#fff}
+.rb.fin h2{position:absolute;left:max(6vw,20px);right:20px;top:min(var(--yt,79%),100% - 118px);transform:translateY(-50%);margin:0;text-align:left;font-size:clamp(26px,3.05vw,54px);font-weight:300;text-shadow:0 1px 14px rgba(20,18,16,.45)}
+.rb.fin .btn{position:absolute;left:50%;top:var(--yb,65%);transform:translate(-50%,-50%);margin:0;white-space:nowrap}
+.rfoot a{white-space:nowrap}
 /* aves en movimiento */
 .aves{padding:0;background:#c79a55 url(/v2/img/aves.webp) center/cover}
 .aves::before{background:linear-gradient(180deg,rgba(20,25,30,0) 65%,rgba(20,25,30,.35))}
@@ -348,10 +352,10 @@ fieldset.finde{border:0;margin:0;padding:0;min-width:0}
 @media (max-width:820px){
 .sun{left:20px;right:20px;bottom:78px;gap:14px}.sun input{flex:1;width:auto}.sun label{letter-spacing:.14em}
 .det{padding-bottom:148px}
-.rec{height:860vh}.rfoot{padding:60px 20px 84px;gap:14px;font-size:12px}.rb.fin{top:31svh}.rb.fin h2{font-size:26px}
+.rec{height:860vh}.rfoot{padding:60px 20px 84px;gap:14px;font-size:12px}.rb.fin h2{left:20px;font-size:min(26px,6.2vw);top:min(var(--yt,76%),100% - 156px)}
 .aves .ocaso{padding-bottom:74px}.oir{right:50%;transform:translateX(50%);white-space:nowrap}
 .aves{min-height:0;aspect-ratio:4/5;background-image:url(/v2/img/aves-m.webp)}}
-@media (max-width:820px) and (max-height:700px){.rb.fin{top:25svh}.rb.fin .btn{margin-top:14px}}
+@media (max-width:360px){.rfoot{font-size:11px;gap:10px}.rb.fin .btn{min-height:44px}}
 @media (max-width:820px) and (max-height:620px){.sun{display:none}.det{padding-bottom:96px}}
 #lead .f{align-content:start}
 #proyecto .oir{left:max(6vw,20px);right:auto;color:#1f2d36;text-shadow:0 0 8px rgba(255,255,255,.7)}#proyecto .oir:focus-visible{outline-color:#1f2d36}
@@ -708,7 +712,9 @@ const load=()=>{const g=++gen,k=set,L=[],vis=new Set(),st=navigator.connection&&
  if(RM)add(N-1);else{add(0);add(N-1);for(const q of[16,8,4,2,1])if(q>=st)for(let i=0;i<N;i+=q)add(i)}
  im.fill(undefined);drawn=-1;let n=0;const nx=()=>{if(g!==gen||n>=L.length)return;const i=L[n++],e=new Image();e.decoding='async';e.onload=()=>{if(g!==gen)return;e.ok=true;if(!va&&Math.abs(i-cur)<17)drawn=-1;go();nx()};e.onerror=nx;e.src='/v2/img/vuelo/'+k+String(i).padStart(3,'0')+'.webp';im[i]=e};for(let q=0;q<6;q++)nx()};
 const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=Math.round(cv.clientWidth*r);H=Math.round(cv.clientHeight*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx.imageSmoothingQuality='high';drawn=-1}
- const k=W/H<.8?'m':'d';if(k!==set){set=k;if(started)load()}go()};
+ const k=W/H<.8?'m':'d',e=sec.querySelector('.fin'),[a,b,yb,yt]=k==='m'?[608,1080,.615,.765]:[1600,900,.655,.79]; // cierre: el botón va sobre la orilla y el título sobre el cerco
+ let q=Math.max(W/a,H/b);if(k==='m')q=Math.min(q,W/a/.94);const h=b*q,y=h>=H?(H-h)*.6:H-h;e.style.setProperty('--yb',((y+h*yb)/r).toFixed(1)+'px');e.style.setProperty('--yt',((y+h*yt)/r).toFixed(1)+'px');
+ if(k!==set){set=k;if(started)load()}go()};
 new ResizeObserver(size).observe(cv);size();
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){started=true;load();o.disconnect()}},{rootMargin:'8% 0px'}).observe(sec);
 new IntersectionObserver(e=>{const a=on;on=e[e.length-1].isIntersecting;if(on&&!a&&prog()>.9){cur=fr(prog());drawn=-1}if(!on){vs.pause();vm.pause()}go()}).observe(sec);
