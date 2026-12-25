@@ -300,7 +300,7 @@ footer small{display:block;margin-top:24px;font-size:12px;color:var(--soft)}
 .sc.man .txt p,.sc.man .txt h2,.sc.man .txt .kick,.sc.man .hrow .b-line{text-shadow:0 1px 10px rgba(12,28,48,.55)}
 .sc.man .lg{opacity:var(--gold)}.sc.man .ld{opacity:var(--dusk)}
 /* recorrido */
-.rec{position:relative;height:1040vh;background:#d9d3c2}
+.rec{position:relative;height:740vh;background:#d9d3c2}
 .rs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .rs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rb{position:absolute;left:0;right:0;top:clamp(108px,17svh,170px);padding:0 max(6vw,22px);text-align:center;color:#20313c;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1);pointer-events:none}
@@ -352,7 +352,7 @@ fieldset.finde{border:0;margin:0;padding:0;min-width:0}
 @media (max-width:820px){
 .sun{left:20px;right:20px;bottom:78px;gap:14px}.sun input{flex:1;width:auto}.sun label{letter-spacing:.14em}
 .det{padding-bottom:148px}
-.rec{height:860vh}.rfoot{padding:60px 20px 84px;gap:14px;font-size:12px}.rb.fin h2{left:20px;font-size:min(26px,6.2vw);top:min(var(--yt,76%),100% - 156px)}
+.rec{height:640vh}.rfoot{padding:60px 20px 84px;gap:14px;font-size:12px}.rb.fin h2{left:20px;font-size:min(26px,6.2vw);top:min(var(--yt,76%),100% - 156px)}
 .aves .ocaso{padding-bottom:74px}.oir{right:50%;transform:translateX(50%);white-space:nowrap}
 .aves{min-height:0;aspect-ratio:4/5;background-image:url(/v2/img/aves-m.webp)}}
 @media (max-width:360px){.rfoot{font-size:11px;gap:10px}.rb.fin .btn{min-height:44px}}
@@ -418,10 +418,10 @@ fieldset.finde{border:0;margin:0;padding:0;min-width:0}
   <div class="rs">
     <canvas aria-hidden="true"></canvas>
     <div class="rb" data-a="0" data-b=".09"><h2 class="largo"><span>Descubre el camino</span> <span>a tu casa con vista al mar</span></h2><p>Desliza y recorre esta animación.</p></div>
-    <div class="rb" data-a=".12" data-b=".23"><h2>Las calles ya están</h2><p>Urbanización terminada, con el mar al lado.</p></div>
-    <div class="rb" data-a=".27" data-b=".38"><h2>Elige tu sitio</h2><p>5.000 m² frente a Playa Las Mostazas.</p></div>
-    <div class="rb" data-a=".42" data-b=".57"><h2>Aquí va tu casa</h2></div>
-    <div class="rb fin" data-a=".93" data-b="2"><h2>Esta puede ser tu próxima vista</h2><a class="btn b-dark" href="#contacto">Agenda tu visita</a></div>
+    <div class="rb" data-a=".115" data-b=".21"><h2>Las calles ya están</h2><p>Urbanización terminada, con el mar al lado.</p></div>
+    <div class="rb" data-a=".24" data-b=".345"><h2>Elige tu sitio</h2><p>5.000 m² frente a Playa Las Mostazas.</p></div>
+    <div class="rb" data-a=".355" data-b=".52"><h2>Aquí va tu casa</h2></div>
+    <div class="rb fin" data-a=".905" data-b="2"><h2>Esta puede ser tu próxima vista</h2><a class="btn b-dark" href="#contacto">Agenda tu visita</a></div>
     <div class="rfoot"><span class="rref">Casa referencial, paisaje real</span><i aria-hidden="true"><b></b></i><a href="#atributos">Saltar el recorrido</a></div>
   </div>
 </section>
@@ -682,14 +682,20 @@ hero.querySelector('.replay').addEventListener('click',()=>{sc.classList.remove(
 (()=>{const sec=document.getElementById('recorrido'),cv=sec.querySelector('canvas'),cx=cv.getContext('2d',{alpha:false}),B=[...sec.querySelectorAll('.rb')],bar=sec.querySelector('.rfoot i'),ref=sec.querySelector('.rref');
 const N=319,K=144,im=new Array(N);let set=null,cur=0,drawn=-1,raf=0,on=false,started=false,W=0,H=0,gen=0;
 const prog=()=>{if(RM)return 1;const b=sec.getBoundingClientRect();return cl(-b.top/(b.height-innerHeight))};
-const F=[[0,0],[.4,K-1],[.58,191],[.74,251],[.93,N-1],[1,N-1]]; // camino, casa que se arma, avance a la puerta, interior, quietud
+const F=[[0,0],[.36,K-1],[.44,191],[.64,251],[.905,N-1],[1,N-1]],A0=K-1,A1=191,TA=2.6; // camino, casa que se arma, avance a la puerta, interior, quietud
 const fr=p=>{let i=1;while(p>F[i][0]&&i<F.length-1)i++;const a=F[i-1],b=F[i];return a[1]+cl((p-a[0])/(b[0]-a[0]))*(b[1]-a[1])};
 const inv=v=>{let i=1;while(v>F[i][1]&&i<F.length-2)i++;const a=F[i-1],b=F[i];return a[0]+cl((v-a[1])/(b[1]-a[1]))*(b[0]-a[0])};
 // al sentarse, la cámara sale sola por el ventanal hacia la vista y se queda con el mar en movimiento
 const mk=()=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.oncanplay=v.onplaying=v.onended=()=>go();return v};
 const vs=mk(),vm=mk();vm.loop=true;let vk='',va=0,vt=0,fase=0,llego=false; // fase 1: sale; fase 2: mar
+// la casa se arma sola: al llegar al sitio corre un video de TA segundos, sin depender de cuánto se deslice; hacia atrás usa los cuadros
+const vc=mk();let vck='',vcon=false,vcmal=false;vc.addEventListener('error',()=>{vcmal=true});
+const arma=(t,k)=>{if(!(t>A0&&cur>=A0&&cur<A1)){if(vcon){vcon=false;vc.pause();drawn=-1}return false}
+ if(!vcmal&&vck===set&&listo(vc)&&vc.duration){if(!vcon){vcon=true;drawn=-1;const s=(cur-A0)/(A1-A0)*vc.duration;if(Math.abs(vc.currentTime-s)>.05)try{vc.currentTime=s}catch(e){}vct=performance.now()}
+  if(vc.paused&&!vc.ended)vc.play().catch(()=>{if(performance.now()-vct>600)vcmal=true});cur=vc.ended?A1:Math.max(cur,Math.min(A1-.01,A0+vc.currentTime/vc.duration*(A1-A0)));if(cur<A1)pone(vc,1);else{vcon=false;drawn=-1;draw()}return true}
+ cur=Math.min(A1,cur+(A1-A0)/TA/60*k);return false};let vct=0;
 const listo=v=>v.readyState>2,parte=v=>{if(v.paused&&!v.ended)v.play().catch(()=>{})};
-const vivo=t=>{const q=!RM&&on&&t>N-1.5&&(drawn===N-1||va>0);if(set&&t>N-90&&vk!==set&&!RM){vk=set;fase=0;va=0;const m=set==='m'?'-m':'';vs.src='/v2/img/salida'+m+'.mp4';vm.src='/v2/img/mar'+m+'.mp4';for(const v of[vs,vm]){v.preload='auto';v.load()}}
+const vivo=t=>{const q=!RM&&on&&t>N-1.5&&(Math.round(drawn)===N-1||va>0);if(set&&t>N-90&&vk!==set&&!RM){vk=set;fase=0;va=0;const m=set==='m'?'-m':'';vs.src='/v2/img/salida'+m+'.mp4';vm.src='/v2/img/mar'+m+'.mp4';for(const v of[vs,vm]){v.preload='auto';v.load()}}
  const n=performance.now(),dt=vt?Math.min(n-vt,60):0;vt=n;
  if(q&&vk===set&&(fase||listo(vs))){if(!fase){fase=1;try{vs.currentTime=0}catch(e){}}
   if(fase===1){parte(vs);if(vs.ended&&listo(vm)){fase=2;try{vm.currentTime=0}catch(e){}parte(vm)}}else parte(vm);
@@ -701,16 +707,18 @@ const pone=(g,o)=>{const a=g.naturalWidth||g.videoWidth,b=g.naturalHeight||g.vid
  // llena la pantalla; en celulares muy altos no recorta más de 6% del ancho y prolonga el borde superior
  let s=Math.max(W/a,H/b);if(set==='m')s=Math.min(s,W/a/.94);const w=a*s,h=b*s,x=(W-w)/2,y=h>=H?(H-h)*.6:H-h;
  if(y>0){const q=b*.12;cx.drawImage(g,0,0,a,q,x,0,w,y+q*s+1);cx.drawImage(g,0,q,a,b-q,x,y+q*s,w,h-q*s)}else cx.drawImage(g,x,y,w,h);cx.globalAlpha=1};
-const draw=()=>{const i=near(Math.round(cur));if(i<0||i===drawn)return;pone(im[i],1);drawn=i};
+// los cuadros que vienen se decodifican antes y fuera del hilo principal; entre cuadro y cuadro se funde
+const bm=new Map(),pide=new Set();const lista=i=>{const e=im[i];if(!e||!e.ok||bm.has(i)||pide.has(i))return;pide.add(i);const g=gen;(e.decode?e.decode():Promise.resolve()).then(()=>window.createImageBitmap?createImageBitmap(e):e).catch(()=>e).then(b=>{pide.delete(i);if(g!==gen){b.close&&b.close();return}bm.set(i,b);if(bm.size>16){let q=-1,m=-1;for(const j of bm.keys()){const d=Math.abs(j-cur);if(d>m){m=d;q=j}}const o=bm.get(q);bm.delete(q);o.close&&o.close()}if(Math.abs(i-cur)<1.5){drawn=-1;go()}})};
+const draw=()=>{const f=Math.floor(cur),q=cur-f,a=bm.get(f),b=q>.04?bm.get(f+1):null;if(a&&(b||q<=.04)){if(drawn===cur)return;pone(a,1);if(b)pone(b,q);drawn=cur;return}const i=near(Math.round(cur));if(i<0||i===drawn)return;pone(bm.get(i)||im[i],1);drawn=i};
 let ta=0;
 // aunque el scroll sea brusco, el recorrido se ve completo: la cámara tiene una velocidad máxima
-const tick=()=>{raf=0;const p0=prog(),t=fr(p0),now=performance.now(),k=ta?Math.min(now-ta,50)/16.7:1;ta=now;const d=(t-cur)*(1-Math.pow(.84,k));cur+=Math.max(-3.2*k,Math.min(1.7*k,d));if(Math.abs(t-cur)<.05)cur=t;const p=cur===t?p0:inv(cur);if(!va)draw();const v=vivo(cur);
+const tick=()=>{raf=0;const p0=prog(),tt=fr(p0),t=tt>A0&&tt<A1?A1:tt,now=performance.now(),k=ta?Math.min(now-ta,50)/16.7:1;ta=now;const d=(t-cur)*(1-Math.pow(.84,k));const vid=arma(t,k),c0=cur;if(!(t>A0&&cur>=A0&&cur<A1)){cur+=Math.max((cur>A0&&cur<=A1?-1.1:-3.2)*k,Math.min(1.7*k,d));if(c0<A0&&cur>A0)cur=A0;if(Math.abs(t-cur)<.05)cur=t}const sg=t<cur?-1:1;for(let q=-1;q<9;q++)lista(Math.round(cur)+q*sg);const p=cur===t?p0:inv(cur);if(!va&&!vid)draw();const v=vivo(cur);
  B.forEach(e=>e.classList.toggle('on',p>=+e.dataset.a&&p<=+e.dataset.b&&(RM||llego||!e.classList.contains('fin')||p>.995)));ref.classList.toggle('on',t>K+10);bar.style.setProperty('--k',(p*100).toFixed(2)+'%');
  if(on&&(cur!==t||v))raf=requestAnimationFrame(tick);else ta=0};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 const load=()=>{const g=++gen,k=set,L=[],vis=new Set(),st=navigator.connection&&navigator.connection.saveData?4:1,add=i=>{if(!vis.has(i)){vis.add(i);L.push(i)}};
  if(RM)add(N-1);else{add(0);add(N-1);for(const q of[16,8,4,2,1])if(q>=st)for(let i=0;i<N;i+=q)add(i)}
- im.fill(undefined);drawn=-1;let n=0;const nx=()=>{if(g!==gen||n>=L.length)return;const i=L[n++],e=new Image();e.decoding='async';e.onload=()=>{if(g!==gen)return;e.ok=true;if(!va&&Math.abs(i-cur)<17)drawn=-1;go();nx()};e.onerror=nx;e.src='/v2/img/vuelo/'+k+String(i).padStart(3,'0')+'.webp';im[i]=e};for(let q=0;q<6;q++)nx()};
+ im.fill(undefined);for(const b of bm.values())b.close&&b.close();bm.clear();pide.clear();drawn=-1;if(!RM&&vck!==k){vck=k;vcmal=vcon=false;vc.src='/v2/img/arma'+(k==='m'?'-m':'')+'.mp4';vc.preload='auto';vc.load()}let n=0;const nx=()=>{if(g!==gen||n>=L.length)return;const i=L[n++],e=new Image();e.decoding='async';e.onload=()=>{if(g!==gen)return;e.ok=true;if(!va&&Math.abs(i-cur)<17)drawn=-1;go();nx()};e.onerror=nx;e.src='/v2/img/vuelo/'+k+String(i).padStart(3,'0')+'.webp';im[i]=e};for(let q=0;q<6;q++)nx()};
 const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=Math.round(cv.clientWidth*r);H=Math.round(cv.clientHeight*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx.imageSmoothingQuality='high';drawn=-1}
  const k=W/H<.8?'m':'d';const e=sec.querySelector('.fin'),[a,b,yb,yt]=k==='m'?[608,1080,.615,.765]:[1600,900,.655,.79]; // cierre: el botón va sobre la orilla y el título sobre el cerco
  let q=Math.max(W/a,H/b);if(k==='m')q=Math.min(q,W/a/.94);const h=b*q,y=h>=H?(H-h)*.6:H-h;e.style.setProperty('--yb',((y+h*yb)/r).toFixed(1)+'px');e.style.setProperty('--yt',((y+h*yt)/r).toFixed(1)+'px');
