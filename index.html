@@ -702,7 +702,7 @@ const vivo=t=>{const q=!RM&&on&&t>N-1.5&&(Math.round(drawn)===N-1||va>0);if(set&
  if(va>0){vs.pause();vm.pause();va=Math.max(0,va-dt/450);if(va>0){pinta2();return true}fase=0;llego=false;try{vs.currentTime=0}catch(e){}drawn=-1;draw()}vt=0;return false};
 const pinta2=()=>{const f=near(Math.round(cur));if(va<1&&f>=0)pone(im[f],1);const v=fase===2&&!vm.paused&&vm.currentTime>0?vm:vs;pone(v,va)};
 const near=i=>{for(let d=0;d<N;d++){if(im[i-d]&&im[i-d].ok)return i-d;if(im[i+d]&&im[i+d].ok)return i+d}return-1};
-const pone=(g,o)=>{const a=g.naturalWidth||g.videoWidth,b=g.naturalHeight||g.videoHeight;if(!a)return;cx.globalAlpha=o;
+const pone=(g,o)=>{const a=g.naturalWidth||g.videoWidth||g.width,b=g.naturalHeight||g.videoHeight||g.height;if(!a)return;cx.globalAlpha=o;
  // llena la pantalla; en celulares muy altos no recorta más de 6% del ancho y prolonga el borde superior
  let s=Math.max(W/a,H/b);if(set==='m')s=Math.min(s,W/a/.94);const w=a*s,h=b*s,x=(W-w)/2,y=h>=H?(H-h)*.6:H-h;
  if(y>0){const q=b*.12;cx.drawImage(g,0,0,a,q,x,0,w,y+q*s+1);cx.drawImage(g,0,q,a,b-q,x,y+q*s,w,h-q*s)}else cx.drawImage(g,x,y,w,h);cx.globalAlpha=1};
