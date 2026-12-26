@@ -683,8 +683,8 @@ hero.querySelector('.replay').addEventListener('click',()=>{sc.classList.remove(
 const N=319,K=144,im=new Array(N);let set=null,cur=0,drawn=-1,raf=0,on=false,started=false,W=0,H=0,gen=0;
 const prog=()=>{if(RM)return 1;const b=sec.getBoundingClientRect();return cl(-b.top/(b.height-innerHeight))};
 const F=[[0,0],[.47,K-1],[.575,191],[.835,251],[.93,N-1],[1,N-1]],A0=K-1,A1=191,TA=2.6,A2=251; // camino, casa que se arma, avance a la puerta; de ahí en adelante todo corre solo
-// de la puerta a la playa corre un solo video, sin detenerse en el sofá. SX: qué cuadro corresponde a cada momento (para volver atrás); TL: ya está afuera
-const SX=[251.0,251.8,255.3,259.5,263.6,267.8,272.5,277.6,283.0,289.1,295.4,302.3,312.2,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0],TL=5.45,PF=.835;
+// de la puerta a la playa corre un solo video, con un respiro de medio segundo frente al sofá. SX: qué cuadro corresponde a cada momento (para volver atrás); TL: ya está afuera
+const SX=[251.0,251.9,256.2,260.8,265.3,270.1,275.6,281.5,288.1,295.0,302.7,313.1,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0],TL=6.27,PF=.835;
 const fr=p=>{let i=1;while(p>F[i][0]&&i<F.length-1)i++;const a=F[i-1],b=F[i];return a[1]+cl((p-a[0])/(b[0]-a[0]))*(b[1]-a[1])};
 const inv=v=>{let i=1;while(v>F[i][1]&&i<F.length-2)i++;const a=F[i-1],b=F[i];return a[0]+cl((v-a[1])/(b[1]-a[1]))*(b[0]-a[0])};
 const mk=()=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.oncanplay=v.onplaying=v.onended=()=>go();return v};
@@ -697,7 +697,7 @@ const arma=(t,k)=>{if(!(t>A0&&cur>=A0&&cur<A1)){if(vcon){vcon=false;vc.pause();d
  cur=Math.min(A1,cur+(A1-A0)/TA/60*k);return false};let vct=0;
 const listo=v=>v.readyState>2,parte=v=>{if(v.paused&&!v.ended)v.play().catch(()=>{})};
 let esT=0,vsmal=false,espera=0,atras=false,playa=null;vs.addEventListener('error',()=>{vsmal=true;go()});
-const sx=c=>{const f=cl(c/(vs.duration||8))*(SX.length-1),i=Math.min(Math.floor(f),SX.length-2);return SX[i]+(SX[i+1]-SX[i])*(f-i)};
+const sx=c=>{const f=cl(c/(vs.duration||8.7))*(SX.length-1),i=Math.min(Math.floor(f),SX.length-2);return SX[i]+(SX[i+1]-SX[i])*(f-i)};
 const xs=v=>{if(v<=A2+.5)return 0;let i=1;while(i<SX.length-1&&SX[i]<v-.01)i++;return(i-1+cl((v-SX[i-1])/(SX[i]-SX[i-1]||1)))/(SX.length-1)*vs.duration};
 const vivo=quiere=>{if(set&&cur>70&&vk!==set&&!RM){vk=set;fase=0;va=0;vsmal=false;const m=set==='m'?'-m':'';vs.src='/v2/img/sala'+m+'.mp4';vm.src='/v2/img/mar'+m+'.mp4';for(const v of[vs,vm]){v.preload='auto';v.load()}playa=new Image();playa.src='/v2/img/playa'+m+'.webp'}
  const n=performance.now(),dt=vt?Math.min(n-vt,60):0;vt=n;const q=!RM&&on&&quiere&&cur>=A2&&vk===set;
@@ -717,7 +717,7 @@ const bm=new Map(),pide=new Set();const lista=i=>{const e=im[i];if(!e||!e.ok||bm
 const draw=()=>{const f=Math.floor(cur),q=cur-f,a=bm.get(f),b=q>.04?bm.get(f+1):null;if(a&&(b||q<=.04)){if(drawn===cur)return;pone(a,1);if(b)pone(b,q);drawn=cur;return}const i=near(Math.round(cur));if(i<0||i===drawn)return;pone(bm.get(i)||im[i],1);drawn=i};
 let ta=0;
 // aunque el scroll sea brusco, el recorrido se ve completo: la cámara tiene una velocidad máxima
-const tick=()=>{raf=0;const p0=prog(),tt=Math.round(fr(p0)),quiere=tt>A2,now=performance.now(),k=ta?Math.min(now-ta,50)/16.7:1;ta=now;espera=quiere&&cur===A2&&!fase?espera||now:quiere&&cur>=A2?espera:0;const solo=quiere&&(vsmal||(!fase&&espera&&now-espera>2500)),t=quiere?(solo?N-1:Math.max(cur,A2)):tt>A0&&tt<A1?A1:tt;if(quiere&&cur>=A2&&!solo&&!fase&&!RM)esT||=setTimeout(()=>{esT=0;go()},300);const d=(t-cur)*(1-Math.pow(.84,k));const vid=arma(t,k),c0=cur;if(!(t>A0&&cur>=A0&&cur<A1)){cur+=Math.max((cur>A0&&cur<=A1?-1.1:-3.2)*k,Math.min((cur>=A2?.4:1.7)*k,d));if(c0<A2&&cur>A2)cur=A2;if(c0<A0&&cur>A0)cur=A0;if(Math.abs(t-cur)<.05)cur=t}const sg=t<cur?-1:1;for(let q=-1;q<9;q++)lista(Math.round(cur)+q*sg);if(!va&&!vid)draw();const v=vivo(quiere);const p=va>0?(fase===2||vsmal?1:PF+(1-PF)*cl(vs.currentTime/(vs.duration||8))):cur===t&&!quiere?p0:inv(cur);
+const tick=()=>{raf=0;const p0=prog(),tt=Math.round(fr(p0)),quiere=tt>A2,now=performance.now(),k=ta?Math.min(now-ta,50)/16.7:1;ta=now;espera=quiere&&cur===A2&&!fase?espera||now:quiere&&cur>=A2?espera:0;const solo=quiere&&(vsmal||(!fase&&espera&&now-espera>2500)),t=quiere?(solo?N-1:Math.max(cur,A2)):tt>A0&&tt<A1?A1:tt;if(quiere&&cur>=A2&&!solo&&!fase&&!RM)esT||=setTimeout(()=>{esT=0;go()},300);const d=(t-cur)*(1-Math.pow(.84,k));const vid=arma(t,k),c0=cur;if(!(t>A0&&cur>=A0&&cur<A1)){cur+=Math.max((cur>A0&&cur<=A1?-1.1:-3.2)*k,Math.min((cur>=A2?.4:1.7)*k,d));if(c0<A2&&cur>A2)cur=A2;if(c0<A0&&cur>A0)cur=A0;if(Math.abs(t-cur)<.05)cur=t}const sg=t<cur?-1:1;for(let q=-1;q<9;q++)lista(Math.round(cur)+q*sg);if(!va&&!vid)draw();const v=vivo(quiere);const p=va>0?(fase===2||vsmal?1:PF+(1-PF)*cl(vs.currentTime/(vs.duration||8.7))):cur===t&&!quiere?p0:inv(cur);
  B.forEach(e=>e.classList.toggle('on',p>=+e.dataset.a&&p<=+e.dataset.b&&(RM||llego||!e.classList.contains('fin'))));ref.classList.toggle('on',t>K+10);bar.style.setProperty('--k',(p*100).toFixed(2)+'%');
  if(on&&(cur!==t||v))raf=requestAnimationFrame(tick);else ta=0};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
