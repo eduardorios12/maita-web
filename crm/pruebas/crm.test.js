@@ -89,6 +89,7 @@ test('inventario de Maita y cotización pública con su clave', async () => {
   const l = await lead('ana@example.com');
   const q = await (await api('quote_save', { lead_id: l.id, sitio_id: '44', cliente: { nombre: 'Ana', apellido: 'Prueba' }, cond: {} })).json();
   assert.ok(q.ok, JSON.stringify(q)); assert.match(q.quote.num, /^MAI-/);
+  assert.deepEqual([q.quote.ejecutivo.nombre, q.quote.ejecutivo.wa], ['Vianca Hidalgo', '+56 9 4427 1917']);
   assert.equal((await fetch(`${s.url}/api/hook?a=cot&id=${q.quote.id}&k=mala`)).status, 404);
   assert.equal((await fetch(`${s.url}/api/hook?a=cot&id=${q.quote.id}&k=${q.quote.token}`)).status, 200);
 });

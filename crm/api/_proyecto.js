@@ -17,9 +17,9 @@ export const PROYECTO = {
   brochure: '/api/brochure',            // link del brochure
   brochurePdf: '/brochure/Brochure-Maita.pdf', // brochure oficial: /api/brochure lo entrega a todos
   email: 'ventas@maita.cl',
-  whatsapp: '',                         // POR CONFIRMAR: número de Bianca. Al ponerlo aquí pasa solo a la configuración del CRM
+  whatsapp: '+56 9 4427 1917',          // WhatsApp de Vianca (enviado por el usuario el 27-12-2026)
   whatsappAnterior: [],                 // números viejos: al arrancar se cambian por el actual en todo lo guardado
-  ejecutivo: 'Bianca',                  // firma las cotizaciones · apellido POR CONFIRMAR
+  ejecutivo: 'Vianca Hidalgo',          // firma las cotizaciones
   dueno: 'Eduardo',                     // de quién vienen los consejos del asistente
   autor: { nombre: 'Eduardo Ríos', lema: 'Sistema de crecimiento inmobiliario', instagram: 'eduardo_rios_pro' },
   instagram: 'maita.lasmostazas',
