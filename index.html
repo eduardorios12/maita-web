@@ -371,6 +371,8 @@ fieldset.finde{border:0;margin:0;padding:0;min-width:0}
 @media (max-width:820px){#proyecto .oir{left:50%;right:auto;transform:translateX(-50%);bottom:6px}}
 .pop form:not(:has(#i1:checked)) .finde{display:none}
 @media (prefers-reduced-motion:reduce){.rec{height:100svh}.pop[open],.pop::backdrop{animation:none}.rb{transition:none}.oir i b{animation:none!important}}
+
+.fi video{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}.fc:hover .fi video{transform:scale(1.06)}
 .mail{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .falla{border-top:1px solid var(--line);padding-top:16px}.falla[hidden]{display:none}.falla p{margin:0 0 12px;font-size:14px}.falla .btn{align-self:flex-start;justify-self:start;width:auto}
@@ -444,7 +446,7 @@ fieldset.finde{border:0;margin:0;padding:0;min-width:0}
   <div class="ftrack" id="ftrack" tabindex="0">
     <article class="fc"><div class="fi"><img src="img/fc1.webp" alt="Bote en el mar frente a la costa de Playa Las Mostazas" loading="lazy"><em>01</em></div><h3>5.000 m²</h3><p>Terrenos frente a Playa Las Mostazas, con acceso directo al mar.</p></article>
     <article class="fc"><div class="fi"><img src="img/fc4.webp" alt="Guayacán nativo a contraluz en Maita" loading="lazy"><em>02</em></div><h3>14 ha de conservación</h3><p>Guayacanes, añañucas y cerros que se quedan como están.</p></article>
-    <article class="fc"><div class="fi"><img src="img/fc5.webp" alt="Ave costera en la orilla" loading="lazy"><em>03</em></div><h3>Aves marinas</h3><p>Un refugio natural frente a la costa.</p></article>
+    <article class="fc"><div class="fi"><video class="gav" muted loop playsinline preload="none" poster="img/gaviotas.webp" role="img" aria-label="Bandada de gaviotas volando sobre el mar"></video><em>03</em></div><h3>Aves marinas</h3><p>Un refugio natural frente a la costa.</p></article>
     <article class="fc"><div class="fi"><img src="img/fc6.webp" alt="Caseta de seguridad en el acceso a Maita" loading="lazy"><em>04</em></div><h3>Seguridad 24/7</h3><p>Caseta de acceso y control permanente.</p></article>
     <article class="fc"><div class="fi"><img src="img/fc2.webp" alt="Rotonda y calles de la urbanización" loading="lazy"><em>05</em></div><h3>Urbanización terminada</h3><p>Calles y accesos listos. Proyecto inaugurado.</p></article>
     <article class="fc"><div class="fi"><img src="img/urbasf.webp" alt="Calles asfaltadas del loteo frente al mar" loading="lazy"><em>06</em></div><h3>Desde 4.000 UF</h3><p>30% vendido y entrega inmediata.</p></article>
@@ -770,6 +772,8 @@ if(!RM){let libre=false,desde=0,y0=scrollY,ty=0;const tope=()=>sec.getBoundingCl
 // aves: el video se carga y corre solo cuando está a la vista
 {const a=document.querySelector('.aves video');if(!RM)new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){if(!a.src)a.src=innerWidth<=820?'img/aves-m.mp4':'img/aves.mp4';a.play().catch(()=>{})}else a.pause()},{rootMargin:'20% 0px'}).observe(a.parentNode)}
 
+// gaviotas de la tarjeta: igual, solo a la vista
+{const g=document.querySelector('.gav');if(g&&!RM)new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){if(!g.src)g.src='img/gaviotas.mp4';g.play().catch(()=>{})}else g.pause()},{threshold:.15}).observe(g)}
 // sonido: al entrar a un cuadro con pilpilenes (la orilla y las aves al atardecer) se los oye. El navegador solo deja sonar después de un toque
 // o clic en la página; si aún no hubo ninguno, parte con el primero. Cualquiera de los botones lo apaga y lo recuerda durante la visita.
 {const secs=[...document.querySelectorAll('.oir')].map(b=>({b,tx:b.querySelector('span'),sec:b.closest('section'),ve:false}));let C,G,src,buf,pide,quiere=true;
