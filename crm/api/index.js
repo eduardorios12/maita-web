@@ -6,6 +6,8 @@ import { CORREO_DEFECTO, enviarPendientes, enviarPrueba } from '../lib/correo.js
 import { probar, sincronizar } from '../lib/meta.js';
 
 const MAX_CUERPO = 2_000_000;
+// Página de Facebook «Maita», para no tener que buscar el número al conectar.
+const PAGINA_MAITA = '671545026048823';
 const TIPOS_NOTA = ['nota', 'llamada', 'whatsapp', 'correo', 'visita'];
 
 async function leerCuerpo(req) {
@@ -203,7 +205,7 @@ async function verAjustes(req) {
   return {
     direccion: `${baseDe(req)}/api/lead`,
     correo: { ...correo, clave: undefined, tieneClave: Boolean(correo.clave) },
-    meta: { pagina: meta.pagina || '', filtro: meta.filtro || '', nombre: meta.nombre || '', tieneToken: Boolean(meta.token) },
+    meta: { pagina: meta.pagina || PAGINA_MAITA, filtro: meta.filtro || '', nombre: meta.nombre || '', tieneToken: Boolean(meta.token) },
     metaEstado: await leerAjuste('meta_estado'),
     usuarios: (await q('select * from usuarios order by id')).map(publico),
   };
