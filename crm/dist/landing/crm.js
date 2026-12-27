@@ -421,7 +421,7 @@
     if (cur || row.length) { row.push(cur); rows.push(row); }
     return rows.filter(r => r.some(x => x.trim()));
   }
-  const GUESS = { nombre: /^(nombre( completo)?|name|full.?name|cliente)$/i, first: /^(first.?name|nombre de pila)$/i, last: /^(last.?name|apellidos?)$/i, telefono: /(tel[eé]fono|phone|celular|whatsapp|m[oó]vil|fono)/i, email: /(e-?mail|correo)/i, campana: /(campa[nñ]a|campaign)/i, fecha: /^(fecha|created.?time|date)/i, nota: /(nota|mensaje|comentario|message|observ)/i, rut: /^rut(_\(chile\))?$/i, comuna: /^(comuna|provincia)$/i, anuncio: /^(ad.?name|nombre del anuncio)$/i, conjunto: /^(ad.?set.?name|nombre del conjunto de anuncios)$/i };
+  const GUESS = { nombre: /^(nombre( completo)?|name|full.?name|cliente)$/i, first: /^(first.?name|nombre de pila)$/i, last: /^(last.?name|apellidos?)$/i, telefono: /(tel[eé]fono|phone|celular|whatsapp|m[oó]vil|fono)/i, email: /(e-?mail|correo)/i, campana: /(campa[nñ]a|campaign)(?!.*id$)/i, fecha: /^(fecha|created.?time|date)/i, nota: /(nota|mensaje|comentario|message|observ)/i, rut: /^rut(_\(chile\))?$/i, comuna: /^(comuna|provincia)$/i, anuncio: /^(ad.?name|nombre del anuncio)$/i, conjunto: /^(ad.?set.?name|nombre del conjunto de anuncios)$/i };
   function importModal() {
     const d = modal('<h2>Importar contactos</h2><p class="hint">Sirve para leads de formularios de Meta (Administrador de anuncios › Formularios › Descargar CSV), portales, ferias o planillas antiguas. Si un contacto ya existe por teléfono o email, se suma a su ficha.</p>' +
       '<label class="file">Archivo CSV<input type="file" id="ifile" accept=".csv,text/csv,.txt"></label><div id="iprev"></div>', true);
