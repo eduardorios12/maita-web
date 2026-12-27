@@ -2,14 +2,18 @@
   "name": "maita-crm",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "scripts": {
-    "dev": "node pruebas/servidor.js",
-    "test": "node --test pruebas/*.test.js"
+  "description": "CRM de ventas de Maita (Vercel: dist/ estático + funciones en api/)",
+  "engines": {
+    "node": "22.x"
   },
   "dependencies": {
-    "@vercel/functions": "^3.0.0",
-    "nodemailer": "^11.0.0",
-    "pg": "^8.16.0"
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@vercel/blob": "^2.9.0",
+    "qrcode": "^1.5.4",
+    "web-push": "^3.6.7"
+  },
+  "scripts": {
+    "test": "node --test pruebas/*.test.js",
+    "local": "node pruebas/servidor.js"
   }
 }

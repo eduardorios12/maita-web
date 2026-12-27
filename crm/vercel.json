@@ -1,20 +1,19 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "outputDirectory": "public",
-  "functions": { "api/index.js": { "maxDuration": 60 } },
-  "rewrites": [{ "source": "/api/:ruta*", "destination": "/api/index" }],
-  "crons": [{ "path": "/api/cron", "schedule": "*/5 * * * *" }],
-  "headers": [
+  "buildCommand": "",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/((?!api/).*)",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" }
-      ]
+      "source": "/",
+      "destination": "/crm",
+      "permanent": false
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/hook?a=cron",
+      "schedule": "0 12 * * *"
     }
   ]
 }
