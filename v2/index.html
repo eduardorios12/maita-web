@@ -709,13 +709,13 @@ const N=319,K=144,im=new Array(N);let set=null,cur=0,drawn=-1,raf=0,on=false,sta
 const prog=()=>{if(RM)return 1;const b=sec.getBoundingClientRect();return cl(-b.top/(b.height-innerHeight))};
 const A0=K-1,A2=251,PF=.70; // A0: se llega al sitio; de ahí en adelante todo corre solo. A2: la puerta. PF: hasta dónde llega el camino con el scroll
 // del sitio a la playa corre un solo video: la casa se arma con la cámara en movimiento, se entra y se sale por la ventana. SX: qué cuadro corresponde a cada momento (para volver atrás); TL: ya está afuera
-const SX=[143.0,149.2,155.3,161.5,167.6,173.8,179.9,186.1,192.2,198.4,204.5,210.7,216.8,223.0,229.1,235.3,241.4,247.6,251.4,253.4,257.5,261.7,265.9,270.4,275.5,281.0,287.1,293.5,300.4,309.3,315.9,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0],TL=10.72;
+const SX=[143.0,149.3,155.6,161.9,168.2,174.5,180.8,187.1,193.4,199.7,206.0,212.2,218.5,224.8,231.1,237.4,243.7,250.0,251.7,254.9,259.0,263.2,267.5,272.1,277.3,282.8,288.9,295.3,302.4,311.8,317.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0,318.0],TL=10.57;
 const fr=p=>cl(p/PF)*A0,inv=v=>v<=A0?v/A0*PF:PF+(v-A0)/(N-1-A0)*(1-PF);
 const mk=()=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.oncanplay=v.onplaying=v.onended=()=>go();return v};
 const vs=mk(),vm=mk();vm.loop=true;let vk='',va=0,vt=0,fase=0,llego=false; // fase 1: sale; fase 2: mar
 const listo=v=>v.readyState>2,parte=v=>{if(v.paused&&!v.ended)v.play().catch(()=>{})};
 let esT=0,vsmal=false,espera=0,mov=false,atras=false,playa=null;vs.addEventListener('error',()=>{vsmal=true;go()});
-const sx=c=>{const f=cl(c/(vs.duration||13.18))*(SX.length-1),i=Math.min(Math.floor(f),SX.length-2);return SX[i]+(SX[i+1]-SX[i])*(f-i)};
+const sx=c=>{const f=cl(c/(vs.duration||13.03))*(SX.length-1),i=Math.min(Math.floor(f),SX.length-2);return SX[i]+(SX[i+1]-SX[i])*(f-i)};
 const xs=v=>{if(v<=A0+.5)return 0;let i=1;while(i<SX.length-1&&SX[i]<v-.01)i++;return(i-1+cl((v-SX[i-1])/(SX[i]-SX[i-1]||1)))/(SX.length-1)*vs.duration};
 const vivo=quiere=>{if(set&&started&&vk!==set&&!RM){vk=set;fase=0;va=0;vsmal=false;const m=set==='m'?'-m':'';vs.src='/v2/img/casa'+m+'.mp4';vm.src='/v2/img/mar'+m+'.mp4';for(const v of[vs,vm]){v.preload='auto';v.load()}playa=new Image();playa.src='/v2/img/playa'+m+'.webp'}
  const n=performance.now(),dt=vt?Math.min(n-vt,60):0;vt=n;const q=!RM&&on&&quiere&&cur>=A0&&vk===set;
@@ -742,7 +742,7 @@ const tick=()=>{raf=0;const p0=prog(),tt=fr(p0),now=performance.now(),k=ta?Math.
  const solo=quiere&&cur>=A0&&(vsmal||(!fase&&now-espera>150)),t=RM||solo?N-1:quiere?Math.max(cur,A0):tt;if(RM)cur=t;if(quiere&&cur>=A0&&!solo&&!fase)esT||=setTimeout(()=>{esT=0;go()},80);
  // llega al sitio frenando de a poco, para que el video siga con el mismo impulso
  const c0=cur,d=(t-cur)*(1-Math.pow(.84,k)),mx=cur>=A0?.41:.3+1.4*cl((A0-cur)/22);cur+=Math.max((cur>A0?-2.4:-3.2)*k,Math.min(mx*k,quiere&&cur<A0?Math.max(d,Math.min(mx*k,t-cur)):d));if(c0<A0&&cur>A0)cur=A0;if(Math.abs(t-cur)<.05)cur=t;
- const sg=t<cur?-1:1;for(let q=-1;q<9;q++)lista(Math.round(cur)+q*sg);if(!va)draw();const v=vivo(quiere);const p=va>0?(fase===2||vsmal?1:PF+(1-PF)*cl(vs.currentTime/(vs.duration||13.18))):cur===t&&!quiere?p0:inv(cur);
+ const sg=t<cur?-1:1;for(let q=-1;q<9;q++)lista(Math.round(cur)+q*sg);if(!va)draw();const v=vivo(quiere);const p=va>0?(fase===2||vsmal?1:PF+(1-PF)*cl(vs.currentTime/(vs.duration||13.03))):cur===t&&!quiere?p0:inv(cur);
  B.forEach(e=>e.classList.toggle('on',p>=+e.dataset.a&&p<=+e.dataset.b&&(RM||llego||!e.classList.contains('fin'))));ref.classList.toggle('on',cur>K+4||va>0);bar.style.setProperty('--k',(p*100).toFixed(2)+'%');
  if(on&&(cur!==t||v))raf=requestAnimationFrame(tick);else ta=0};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
