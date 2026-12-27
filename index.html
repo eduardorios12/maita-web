@@ -616,7 +616,7 @@ if(reduce){const h=document.querySelector('.hero video');h&&h.remove()}
 if(!t||!top)return;const a=t.querySelector('.t360f');a.addEventListener('click',e=>{e.preventDefault();t.insertAdjacentHTML('beforeend','<iframe src="https://lanube360.com/maita/" title="Tour 360° de los sitios de Maita" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>');a.remove()})})();
 
 
-const LEADS=''; // dirección del CRM
+const LEADS='https://maita-crm.vercel.app/api/lead'; // dirección del CRM
 // de qué campaña llegó la persona: se guarda al entrar y viaja con el formulario
 const origen=()=>{let o={};try{o=JSON.parse(sessionStorage.origen||'{}')}catch(_){}const u=new URLSearchParams(location.search),n={};for(const k of['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'])if(u.get(k))n[k]=u.get(k).slice(0,300);if(Object.keys(n).length)o={...n,referencia:document.referrer};else if(!('referencia' in o))o.referencia=document.referrer;try{sessionStorage.origen=JSON.stringify(o)}catch(_){}return o};origen();
 const form=document.getElementById('lead'),ok=document.getElementById('ok');
