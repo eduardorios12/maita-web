@@ -61,7 +61,7 @@ h2{font-size:clamp(26px,2.8vw,36px)}
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#6f9cc6;color:#fff}
 .sc{position:absolute;inset:0;overflow:hidden}
 .box{position:absolute;transform:scale(1.08);transition:transform 3s ease}
-.sc.rise .box{transform:scale(1);transition:transform 16s cubic-bezier(.3,0,.35,1)}
+.sc.rise .box{transform:scale(1);transition:transform 16s cubic-bezier(.3,0,.35,1),opacity .9s ease!important}
 .pl{position:absolute;inset:0}
 .pl picture{position:absolute;inset:0}
 .pl img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -98,7 +98,7 @@ body.big .top:not(.solid) .brand{opacity:0}
 .replay{top:84px;bottom:auto;right:20px}
 .wa{top:31%;width:52vw;--from:300%}.wb{left:40%;font-size:calc(var(--bw) * .045)}}
 @media (prefers-reduced-motion:reduce){.box,.txt>*,.fc{transition:none!important}.wi{transform:none!important;opacity:0;transition:opacity 2.5s ease!important}.sc.rise .wa .wi,.sc.ver .wb .wi{opacity:1}.sc.up .wa .wi,.sc.det .wb .wi{opacity:0}}
-.hero.wait .box{opacity:0}.box{transition:transform 3s ease,opacity 1.2s ease}
+.hero{background:linear-gradient(#2b6cc9,#4491ec 22%,#72bbf8 38%,#7ca3cf 48%,#5c7491 62%,#7c7878 72%,#9d8566 82%,#836a44)}.hero .box{opacity:0;transition:transform 3s ease,opacity .9s ease}.hero:not(.lista) :is(.det,.replay,.shade){visibility:hidden}.hero.lista .box{opacity:1}
 
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px calc(-1*max(5vw,16px)) 0;padding:0 max(5vw,16px);scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
@@ -436,7 +436,7 @@ html.en360{overflow:hidden!important}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://maita.cl/#maita","name":"Maita","url":"https://maita.cl/","logo":"https://maita.cl/img/icono.png","email":"ventas@maita.cl","telephone":"+56944271917","sameAs":["https://www.instagram.com/maita.lasmostazas/","https://www.facebook.com/maita.lasmostazas"],"parentOrganization":{"@type":"Organization","name":"Inmobiliaria Hacienda Lagunillas"},"address":{"@type":"PostalAddress","addressRegion":"Coquimbo","addressCountry":"CL"}},{"@type":"WebSite","url":"https://maita.cl/","name":"Maita · Playa Las Mostazas","inLanguage":"es-CL","publisher":{"@id":"https://maita.cl/#maita"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto mide cada terreno?","acceptedAnswer":{"@type":"Answer","text":"Cada sitio tiene 5.000 m², con acceso directo a Playa Las Mostazas."}},{"@type":"Question","name":"¿Cuál es el precio?","acceptedAnswer":{"@type":"Answer","text":"Los terrenos parten en 4.000 UF. El valor depende de la ubicación del sitio; te enviamos la lista actualizada por WhatsApp o correo."}},{"@type":"Question","name":"¿Puedo recibir mi terreno ahora?","acceptedAnswer":{"@type":"Answer","text":"Sí. El proyecto está inaugurado, la urbanización está terminada y tiene entrega inmediata."}},{"@type":"Question","name":"¿Dónde está Maita?","acceptedAnswer":{"@type":"Answer","text":"Frente a Playa Las Mostazas, en la costa de la región de Coquimbo, a pocos minutos de Morrillos y Las Tacas."}},{"@type":"Question","name":"¿Cómo puedo visitarlo?","acceptedAnswer":{"@type":"Answer","text":"Este verano te esperamos en nuestra sala de ventas de Camping Morrillos. Agenda tu visita y te acompañamos a recorrer el loteo."}},{"@type":"Question","name":"¿Quién desarrolla el proyecto?","acceptedAnswer":{"@type":"Answer","text":"Inmobiliaria Hacienda Lagunillas, la empresa que también desarrolló Arenas de Morrillos."}}]}]}</script>
 </head>
-<body>
+<body class="big">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 </defs>
@@ -729,7 +729,7 @@ const W_=Math.max(innerWidth,innerHeight*1.78)*Math.min(devicePixelRatio||1,2),S
 const url=k=>'img/'+k+'-'+SZ+'.webp';
 dayI.forEach(i=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{i.src=im.src})};im.onerror=()=>otra(im,()=>{im.src=url(i.dataset.k)});im.src=url(i.dataset.k)});
 load(dayI,9000).then(()=>rest.forEach(i=>{i.decoding='async';i.src=url(i.dataset.k)}));   // la luz dorada y el atardecer, después de la foto de día
-hero.classList.add('wait');load(dayI,4000).then(vis).then(()=>{hero.classList.remove('wait');play(false)});
+load(dayI,12000).then(()=>Promise.all(dayI.map(i=>i.decode?i.decode().catch(()=>{}):0))).then(vis).then(()=>{hero.classList.add('lista');play(false)});
 // imagen fija: sin parallax ni flotación
 }
 
