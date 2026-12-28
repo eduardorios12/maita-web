@@ -789,15 +789,17 @@ const vivo=quiere=>{if(set&&started&&vk!==set&&!RM){vk=set;fase=0;va=0;vsmal=fal
   if(fase===1){if(vs.paused&&!vs.ended)vs.play().catch(e=>{if(e&&e.name==='NotAllowedError'){vsmal=true;fase=0;va=0}});if(vs.ended&&listo(vm)){fase=2;try{vm.currentTime=0}catch(e){}parte(vm)}}else parte(vm);
   va=Math.min(1,va+dt/160);llego=fase===2||vs.currentTime>TL;pinta2();return true}
  if(va>0&&on){if(!atras){atras=true;cur=vsmal||fase===2?N-1:Math.max(A0,sx(vs.currentTime))}llego=false;vs.pause();vm.pause();va=Math.max(0,va-dt/260);if(va>0){pinta2();return true}fase=0;atras=false;drawn=-1;draw()}vt=0;return false};
-const pinta2=()=>{const f=near(Math.round(cur));if(va<1&&f>=0)pone(bm.get(f)||im[f],1);pone(vsmal?playa:fase===2&&!vm.paused&&vm.currentTime>0?vm:vs,va)};
-const near=i=>{for(let d=0;d<N;d++){if(im[i-d]&&im[i-d].ok)return i-d;if(im[i+d]&&im[i+d].ok)return i+d}return-1};
+const pinta2=()=>{const f=near(Math.round(cur));if(va<1&&f>=0)pone(bm.get(f),1);pone(vsmal?playa:fase===2&&!vm.paused&&vm.currentTime>0?vm:vs,va)};
+const near=i=>{let q=-1;for(const j of bm.keys())if(q<0||Math.abs(j-i)<Math.abs(q-i))q=j;return q};
 const pone=(g,o)=>{const a=g.naturalWidth||g.videoWidth||g.width,b=g.naturalHeight||g.videoHeight||g.height;if(!a)return;cx.globalAlpha=o;
  // llena la pantalla; en celulares muy altos no recorta más de 6% del ancho y prolonga el borde superior
  let s=Math.max(W/a,H/b);if(set==='m')s=Math.min(s,W/a/.94);const w=a*s,h=b*s,x=(W-w)/2,y=h>=H?(H-h)*.6:H-h;
  if(y>0){const q=b*.12;cx.drawImage(g,0,0,a,q,x,0,w,y+q*s+1);cx.drawImage(g,0,q,a,b-q,x,y+q*s,w,h-q*s)}else cx.drawImage(g,x,y,w,h);cx.globalAlpha=1};
 // los cuadros que vienen se decodifican antes y fuera del hilo principal; entre cuadro y cuadro se funde
-const bm=new Map(),pide=new Set();const lista=i=>{const e=im[i];if(!e||!e.ok||bm.has(i)||pide.has(i))return;pide.add(i);const g=gen;(e.decode?e.decode():Promise.resolve()).then(()=>window.createImageBitmap?createImageBitmap(e):e).catch(()=>e).then(b=>{pide.delete(i);if(g!==gen){b.close&&b.close();return}bm.set(i,b);if(bm.size>16){let q=-1,m=-1;for(const j of bm.keys()){const d=Math.abs(j-cur);if(d>m){m=d;q=j}}const o=bm.get(q);bm.delete(q);o.close&&o.close()}if(Math.abs(i-cur)<1.5){drawn=-1;go()}})};
-const draw=()=>{const f=Math.floor(cur),q=cur-f,a=bm.get(f),b=q>.04?bm.get(f+1):null;if(a&&(b||q<=.04)){if(drawn===cur)return;pone(a,1);if(b)pone(b,q);drawn=cur;return}const i=near(Math.round(cur));if(i<0||i===drawn)return;pone(bm.get(i)||im[i],1);drawn=i};
+const bm=new Map(),pide=new Set(),hay=i=>{for(let d=0;d<N;d++){if(im[i-d])return i-d;if(im[i+d])return i+d}return-1};
+const abre=b=>window.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const e=new Image(),u=URL.createObjectURL(b);e.onload=()=>{URL.revokeObjectURL(u);r(e)};e.onerror=x;e.src=u});
+const lista=w=>{const i=hay(w);if(i<0||bm.has(i)||pide.has(i))return;pide.add(i);const g=gen;abre(im[i]).then(b=>{pide.delete(i);if(g!==gen){b.close&&b.close();return}bm.set(i,b);if(bm.size>16){let q=-1,m=-1;for(const j of bm.keys()){const d=Math.abs(j-cur);if(d>m){m=d;q=j}}const o=bm.get(q);bm.delete(q);o.close&&o.close()}drawn=-1;go()},()=>{pide.delete(i);im[i]=undefined})};
+const draw=()=>{const f=Math.floor(cur),q=cur-f,a=bm.get(f),b=q>.04?bm.get(f+1):null;if(a&&(b||q<=.04)){if(drawn===cur)return;pone(a,1);if(b)pone(b,q);drawn=cur;return}const i=near(Math.round(cur));if(i<0||i===drawn)return;pone(bm.get(i),1);drawn=i};
 let ta=0;
 // aunque el scroll sea brusco, el recorrido se ve completo: la cámara tiene una velocidad máxima
 const tick=()=>{raf=0;const p0=prog(),tt=fr(p0),now=performance.now(),k=ta?Math.min(now-ta,50)/16.7:1;ta=now;
@@ -811,9 +813,17 @@ const tick=()=>{raf=0;const p0=prog(),tt=fr(p0),now=performance.now(),k=ta?Math.
  B.forEach(e=>e.classList.toggle('on',p>=+e.dataset.a&&p<=+e.dataset.b&&(RM||llego||!e.classList.contains('fin'))));ref.classList.toggle('on',cur>K+4||va>0);bar.style.setProperty('--k',(p*100).toFixed(2)+'%');
  if(on&&(cur!==t||v))raf=requestAnimationFrame(tick);else ta=0};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-const load=()=>{const g=++gen,k=set,L=[],vis=new Set(),st=navigator.connection&&navigator.connection.saveData?4:1,add=i=>{if(!vis.has(i)){vis.add(i);L.push(i)}};
- if(RM)add(N-1);else{add(0);for(const q of[16,8,4,2,1])if(q>=st)for(let i=0;i<=A0;i+=q)add(i);add(N-1);for(let i=A0+2;i<N;i+=2)add(i)} // después del sitio solo hacen falta para volver atrás
- im.fill(undefined);for(const b of bm.values())b.close&&b.close();bm.clear();pide.clear();drawn=-1;let n=0;const nx=()=>{if(g!==gen||n>=L.length)return;const i=L[n++],e=new Image();e.decoding='async';e.onload=()=>{if(g!==gen)return;e.ok=true;if(!va&&Math.abs(i-cur)<17)drawn=-1;go();nx()};e.onerror=()=>{if(g!==gen)return;const u=e.src;if(!otra(e,()=>{if(g===gen)e.src=u}))nx()};e.src=RM?'/v2/img/playa'+(k==='m'?'-m':'')+'.webp':'/v2/img/vuelo/'+k+String(i).padStart(3,'0')+'.webp';im[i]=e};for(let q=0;q<6;q++)nx()};
+const load=()=>{const g=++gen,k=set;im.fill(undefined);for(const b of bm.values())b.close&&b.close();bm.clear();pide.clear();drawn=-1;
+ const pon=(i,b)=>{if(g!==gen)return;im[i]=new Blob([b],{type:'image/webp'});if(Math.abs(i-cur)<17)go()};
+ if(RM){fetch('/v2/img/playa'+(k==='m'?'-m':'')+'.webp').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>pon(N-1,b)).catch(()=>{});return}
+ // cada archivo trae: cuántos cuadros, su número y su largo, y luego los cuadros; se usan apenas van llegando
+ const baja=async n=>{const r=await fetch('/v2/img/tour/'+k+n+'.bin');if(!r.ok||/html/.test(r.headers.get('content-type')||''))throw 0;const T=[];let l=0,C=null,q=0;
+  const come=fin=>{if(l<4)return;let B;const une=()=>{if(T.length>1){const x=new Uint8Array(l);let p=0;for(const t of T){x.set(t,p);p+=t.length}T.length=0;T.push(x)}return T[0]};
+   if(!C){B=une();const v=new DataView(B.buffer,B.byteOffset,B.length),c=v.getUint32(0,true);if(l<4+8*c)return;C=[];let p=4+8*c;for(let i=0;i<c;i++){const z=v.getUint32(8+8*i,true);C.push([v.getUint32(4+8*i,true),p,p+z]);p+=z}}
+   if(C[q]&&l>=C[q][2]){B=une();while(C[q]&&l>=C[q][2]){pon(C[q][0],B.slice(C[q][1],C[q][2]));q++}}if(fin&&(!C||q<C.length))throw 0};
+  if(r.body&&r.body.getReader){const R=r.body.getReader();for(;;){const{done,value}=await R.read();if(g!==gen){R.cancel().catch(()=>{});return}if(done)break;T.push(value);l+=value.length;come()}}else{const b=new Uint8Array(await r.arrayBuffer());T.push(b);l=b.length}come(true)};
+ const st=navigator.connection&&navigator.connection.saveData,F=st?[0,1,5]:[0,1,2,3,4,5,6,7,8];let n=0;const nx=async()=>{while(g===gen&&n<F.length){const i=F[n++];for(let v=0;v<4;v++){try{await baja(i);break}catch(e){if(g!==gen)return;await new Promise(r=>setTimeout(r,900*(v+1)))}}}};
+ nx().catch(()=>{});nx().catch(()=>{})};
 const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=Math.round(cv.clientWidth*r);H=Math.round(cv.clientHeight*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx.imageSmoothingQuality='high';drawn=-1}
  const k=W/H<.8?'m':'d';const e=sec.querySelector('.fin'),[a,b,yb,yt]=k==='m'?[720,1280,.615,.765]:[1600,900,.655,.79]; // cierre: el botón va sobre la orilla y el título sobre el cerco
  let q=Math.max(W/a,H/b);if(k==='m')q=Math.min(q,W/a/.94);const h=b*q,y=h>=H?(H-h)*.6:H-h;e.style.setProperty('--yb',((y+h*yb)/r).toFixed(1)+'px');e.style.setProperty('--yt',((y+h*yt)/r).toFixed(1)+'px');
