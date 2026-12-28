@@ -517,7 +517,7 @@ fieldset.finde{border:0;margin:0;padding:0;min-width:0}
       <article class="cap"><div class="cv"><video preload="none" playsinline data-p="entrevista/cap4.webp"><source src="entrevista/cap4.mp4" type="video/mp4"></video></div><span class="sm">Capítulo 4</span><h3>Un loteo que cuida la vista</h3><p>«No es una parcelación así como normal, es un loteo bien dirigido, bien trabajado.»</p></article>
     </div>
     <div style="height:44px"></div>
-    <div class="row"><a class="btn b-line" href="https://www.youtube.com/watch?v=nCT2fC2BmHY&t=1095s" target="_blank" rel="noopener">Escuchar la entrevista</a><a class="btn b-dark js-wa" href="#" data-msg="Hola, los escuché en La Ruta Inmobiliaria y quiero información de Maita">Quiero que me contacten</a></div>
+    <div class="row"><a class="btn b-line" href="https://www.youtube.com/watch?v=nCT2fC2BmHY&t=1095s" target="_blank" rel="noopener">Escuchar la entrevista</a><a class="btn b-dark js-wa" href="#" data-msg="Hola, los escuché en La Ruta Inmobiliaria y me gustaría saber más sobre los terrenos de Maita.">Quiero que me contacten</a></div>
   </div>
 </section>
 
@@ -532,7 +532,7 @@ fieldset.finde{border:0;margin:0;padding:0;min-width:0}
         <div><b>El proyecto</b><span>Frente a Playa Las Mostazas, a pocos minutos de Morrillos y Las Tacas</span></div>
         <div><b>Teléfono y WhatsApp</b><span><a class="mail" href="tel:+56944271917">+56 9 4427 1917</a></span></div>
         <div><b>Correo</b><span><a class="mail" href="mailto:ventas@maita.cl">ventas@maita.cl</a></span></div>
-        <div><a class="btn b-wa js-wa" href="#" data-msg="Hola, quiero información de Maita"><svg class="ico"><use href="#wa"/></svg>WhatsApp</a></div>
+        <div><a class="btn b-wa js-wa" href="#" data-msg="Hola, vi la web de Maita y me gustaría saber más sobre los terrenos frente a Playa Las Mostazas."><svg class="ico"><use href="#wa"/></svg>WhatsApp</a></div>
       </div>
       <div>
         <form id="lead" novalidate>
@@ -597,15 +597,16 @@ fieldset.finde{border:0;margin:0;padding:0;min-width:0}
   <small class="cred">Desarrollado por <a href="https://www.instagram.com/eduardo_rios_pro" target="_blank" rel="noopener">Eduardo Ríos Pro</a> para Maita · Dic 2026</small>
 </footer>
 
-<a class="fab hid js-wa" href="#" data-msg="Hola, quiero información de Maita" aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
-<div class="mbar"><a class="btn b-wa js-wa" href="#" data-msg="Hola, quiero información de Maita"><svg class="ico"><use href="#wa"/></svg>WhatsApp</a><a class="btn b-dark" href="#contacto">Agendar visita</a></div>
+<a class="fab hid js-wa" href="#" data-msg="Hola, vi la web de Maita y me gustaría saber más sobre los terrenos frente a Playa Las Mostazas." aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
+<div class="mbar"><a class="btn b-wa js-wa" href="#" data-msg="Hola, vi la web de Maita y me gustaría saber más sobre los terrenos frente a Playa Las Mostazas."><svg class="ico"><use href="#wa"/></svg>WhatsApp</a><a class="btn b-dark" href="#contacto">Agendar visita</a></div>
 
 <script>
 {
 const WA='56944271917'; // ventas Maita
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const saludo=d=>{const f=/^el fin/.test(d.cuando||'')?d.cuando:'';return `Hola, soy ${d.nombre}. `+(/visita/i.test(d.interes)?`Vi la web de Maita y me gustaría ir a conocer los terrenos frente a Playa Las Mostazas. ${f?`Podría ir ${f}. ¿Les acomoda?`:'¿Qué días puedo visitarlos?'}`:/precio/i.test(d.interes)?'Vi la web de Maita y me gustaría recibir los precios y saber qué terrenos quedan disponibles.':'Vi la web de Maita y me gustaría hablar con un ejecutivo sobre los terrenos frente a Playa Las Mostazas.')};
 const waUrl=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
-document.querySelectorAll('.js-wa').forEach(a=>{a.href=waUrl(a.dataset.msg||'Hola, quiero información de Maita');a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('.js-wa').forEach(a=>{a.href=waUrl(a.dataset.msg||'Hola, vi la web de Maita y me gustaría saber más sobre los terrenos frente a Playa Las Mostazas.');a.target='_blank';a.rel='noopener'});
 
 const bar=document.getElementById('top'),fab=document.querySelector('.fab'),dr=document.getElementById('drawer');
 const onScroll=()=>{bar.classList.toggle('solid',scrollY>60);fab.classList.toggle('hid',scrollY<innerHeight*.6)};
@@ -639,9 +640,9 @@ form.addEventListener('submit',async e=>{
   const tx=bt.textContent;bt.disabled=true;bt.textContent='Enviando…';fa.hidden=true;
   let bien=false;try{if(LEADS){const x=new AbortController(),t=setTimeout(()=>x.abort(),12000);const y=await fetch(LEADS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,...q,pagina:location.origin+location.pathname}),signal:x.signal});clearTimeout(t);bien=y.ok&&(await y.json()).ok===true}}catch(_){}
   bt.disabled=false;bt.textContent=tx;
-  if(!bien){document.getElementById('falla-mail').href='mailto:ventas@maita.cl?subject='+encodeURIComponent('Maita: '+d.interes+' · '+d.nombre)+'&body='+encodeURIComponent(`Nombre: ${d.nombre}\nTeléfono: ${d.fono}\nCorreo: ${d.mail}\nMe interesa: ${d.interes}\nPodría ir: ${d.cuando}`);if(!LEADS)fa.querySelector('p').textContent='Último paso: envíanos tus datos por correo, ya van escritos.';fa.hidden=false;fa.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});document.getElementById('falla-mail').focus({preventScroll:true});return}
+  if(!bien){document.getElementById('falla-mail').href='mailto:ventas@maita.cl?subject='+encodeURIComponent('Maita: '+d.interes+' · '+d.nombre)+'&body='+encodeURIComponent(`Nombre: ${d.nombre}\nTeléfono: ${d.fono}\nCorreo: ${d.mail}\nMe interesa: ${d.interes}${/visita/i.test(d.interes)&&/^el fin/.test(d.cuando)?'\nPodría ir '+d.cuando:''}`);if(!LEADS)fa.querySelector('p').textContent='Último paso: envíanos tus datos por correo, ya van escritos.';fa.hidden=false;fa.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});document.getElementById('falla-mail').focus({preventScroll:true});return}
   document.getElementById('ok-t').textContent='Gracias, '+d.nombre.split(' ')[0];
-  document.getElementById('ok-wa').href=waUrl(`Hola, soy ${d.nombre}. Me interesa: ${d.interes}. Podría ir: ${d.cuando}.`);
+  document.getElementById('ok-wa').href=waUrl(saludo(d));
   form.style.display='none';ok.classList.add('show');
 });
 }
