@@ -721,7 +721,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.fnav butt
 hero.querySelector('.replay').addEventListener('click',()=>play(true));
 const dayI=[...s.querySelectorAll('.l0 img')],rest=[...s.querySelectorAll('.lt img')];
 window.otra=(e,f)=>{e.n=(e.n||0)+1;if(e.n>3)return false;setTimeout(f,900*e.n);return true};
-addEventListener('error',ev=>{const t=ev.target;if(t instanceof HTMLImageElement&&t.src)otra(t,()=>{t.src=t.src});else if(t instanceof HTMLVideoElement&&t.src)otra(t,()=>{t.load();if(t.closest('.fc'))t.play().catch(()=>{})})},true);
+addEventListener('error',ev=>{const t=ev.target;if(t instanceof HTMLImageElement&&t.src)otra(t,()=>{t.src=t.src});else if(t instanceof HTMLVideoElement&&t.src)otra(t,()=>{t.load();if(t.closest('.fc'))t.play().catch(()=>{})})},true);for(const t of document.images)if(t.getAttribute('src')&&t.complete&&!t.naturalWidth)otra(t,()=>{t.src=t.src});
 const load=(L,max)=>Promise.race([Promise.all(L.map(i=>(i.complete&&i.naturalWidth)?Promise.resolve():new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}))),new Promise(r=>setTimeout(r,max))]);
 const vis=()=>document.hidden?new Promise(r=>document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}})):Promise.resolve();
 // fotos del intro: la base liviana viene incrustada; luego se cargan las de alta según pantalla
