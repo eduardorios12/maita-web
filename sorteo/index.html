@@ -15,16 +15,16 @@
 [hidden]{display:none!important}
 :root{--pet:#0C718D;--osc:#083454;--dor:#BC9B5C}
 html{-webkit-text-size-adjust:100%}
-body{font:400 16px/1.5 Montserrat,system-ui,sans-serif;color:#17323f;background:#fff}
+body{min-height:100vh;font:400 16px/1.5 Montserrat,system-ui,sans-serif;color:#17323f;background:#fff}
 main{max-width:560px;margin:0 auto}
 .hero{position:relative;color:#fff;text-align:center;padding:calc(20px + env(safe-area-inset-top)) 24px 72px;background:linear-gradient(rgba(8,52,84,.78),rgba(8,52,84,.42) 60%,rgba(8,52,84,.7)),url(/sorteo/img/guanaq.webp) center 30%/cover #083454}
 .hero img{height:auto;display:block;margin:0 auto}
 .hero .hl{width:200px}
 .hero .mt{width:84px;margin:12px auto 14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.45);box-sizing:content-box}
 h1{font-weight:300;font-size:clamp(24px,7vw,32px);line-height:1.16;text-wrap:balance}
-h1 b,h2 b{font-weight:700;font-style:italic}
+h1 b{font-weight:700;font-style:italic}
 .hero p{margin-top:12px;font-size:16px;text-wrap:balance}
-.card{position:relative;background:#fff;margin:-56px 16px 0;padding:24px 20px;box-shadow:0 10px 34px rgba(8,52,84,.18)}
+.card{position:relative;background:#fff;margin:-56px 16px 32px;padding:24px 20px;box-shadow:0 10px 34px rgba(8,52,84,.18)}
 label.c{display:block;font-weight:600;font-size:14px;margin-bottom:12px}
 label.c input{display:block;width:100%;margin-top:6px;height:50px;padding:0 14px;font:400 17px Montserrat,system-ui,sans-serif;color:#17323f;border:1px solid #9db3bc;border-radius:0;background:#fff;-webkit-appearance:none;appearance:none}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--dor);outline-offset:2px}
@@ -33,30 +33,18 @@ input[aria-invalid=true]{border:2px solid #b3261e!important}
 .err:empty{display:none}
 .chk{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.45;margin-bottom:14px}
 .chk input{flex:none;width:24px;height:24px;accent-color:var(--pet)}
-.lnk{background:none;border:0;padding:6px 0;margin:-10px 0 14px;font:500 13.5px Montserrat,system-ui,sans-serif;color:var(--pet);text-decoration:underline;text-underline-offset:3px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 18px;border:0;background:var(--pet);color:#fff;font:600 17px Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:active{background:var(--osc)}
 .btn[disabled]{opacity:.65}
-.btn.b2{background:#fff;color:var(--pet);border:2px solid var(--pet);margin-top:12px}
 #falla{margin-top:14px}
 .nota{font-size:12.5px;line-height:1.45;margin-top:12px;color:#46606c}
-h2{font-weight:300;font-size:26px;line-height:1.2;color:var(--osc);text-wrap:balance}
-.otro{margin:14px 0 0;padding:12px;color:#fff}
-#p2{max-width:none;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center;outline:0;padding:calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(rgba(8,52,84,.86),rgba(8,52,84,.5) 55%,rgba(8,52,84,.86)),url(/sorteo/img/guanaq.webp) center/cover #083454}
-#p2 .hl{width:220px;height:auto}
-#p2 svg{width:72px;height:72px;margin:auto 0 18px}
-#p2 p{margin:12px 0 26px}
-#p2 .btn{max-width:420px}
-#p2 .b2{border-color:#fff}
-#p2 .mt{width:96px;height:auto;margin-top:auto;padding-top:20px;box-sizing:content-box}
-.fotos{padding:44px 16px 0}
-.fotos h2{text-align:center;margin-bottom:20px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.g img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/5;background:#dfe8ec}
-.g .w{grid-column:1/-1;aspect-ratio:16/10}
-footer{text-align:center;padding:36px 20px calc(40px + env(safe-area-inset-bottom));font-size:14px}
-footer img{width:120px;height:auto;margin-bottom:14px}
-footer a{color:var(--pet);font-weight:600;display:inline-block;padding:8px 10px}
+#p2{min-height:100vh;min-height:100svh;color:#fff;text-align:center;outline:0;padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+body.dos{background:#083454}
+#p2 .hl{width:190px;height:auto}
+#p2 h1{margin:16px 0 18px}
+#p2 .m{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+#p2 .m>*{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:1;background:#0b4468}
+#p2 .m video{grid-column:1/-1;aspect-ratio:1}
 .hp{position:absolute;left:-9999px}
 </style>
 </head>
@@ -72,8 +60,6 @@ footer a{color:var(--pet);font-weight:600;display:inline-block;padding:8px 10px}
     <label class="c">Nombre<input name="nombre" autocomplete="given-name" autocapitalize="words" maxlength="38" aria-describedby="e-nombre"><span class="err" id="e-nombre"></span></label>
     <label class="c">Apellido<input name="apellido" autocomplete="family-name" autocapitalize="words" maxlength="40" aria-describedby="e-apellido"><span class="err" id="e-apellido"></span></label>
     <label class="c">Email<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="90" aria-describedby="e-email"><span class="err" id="e-email"></span></label>
-    <label class="c"><span id="rl">RUT</span><input name="rut" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="12.345.678-9" maxlength="14" aria-describedby="e-rut"><span class="err" id="e-rut"></span></label>
-    <button type="button" class="lnk" id="pas">No tengo RUT chileno</button>
     <div class="hp" aria-hidden="true"><input name="empresa" tabindex="-1" autocomplete="off"></div>
     <label class="chk"><input type="checkbox" name="info"><span>Quiero recibir información de Maita (opcional).</span></label>
     <button class="btn" id="env">Inscribirme</button>
@@ -81,48 +67,26 @@ footer a{color:var(--pet);font-weight:600;display:inline-block;padding:8px 10px}
     <p class="err" id="falla" role="alert"></p>
   </form>
 </section>
-<section class="fotos">
-  <h2>Conecta tu vida <b>al mar</b></h2>
-  <div class="g">
-    <img class="w" src="/sorteo/img/adm2.webp" alt="Playa Las Mostazas en un día de sol" loading="lazy">
-    <img src="/sorteo/img/fc3.webp" alt="Costa de Maita vista desde el mar" loading="lazy">
-    <img src="/sorteo/img/sunset.webp" alt="Atardecer sobre el mar" loading="lazy">
-    <img class="w" src="/sorteo/img/ninos.webp" alt="Dos niños jugando en la orilla" loading="lazy">
-    <img src="/sorteo/img/fc5.webp" alt="Ave marina en la orilla" loading="lazy">
-    <img src="/sorteo/img/fc1.webp" alt="Bote frente a los cerros de la bahía" loading="lazy">
-  </div>
-</section>
-<footer>
-  <img src="/sorteo/img/logo-color.webp" width="322" height="192" alt="Maita" loading="lazy"><p>Un proyecto de Hacienda Lagunillas</p>
-  <a href="https://maita.cl">maita.cl</a><a href="https://www.instagram.com/maita.lasmostazas/">@maita.lasmostazas</a>
-</footer>
 </main>
 <main id="p2" hidden tabindex="-1">
   <img class="hl" src="/sorteo/img/hacienda-lagunillas.webp" width="600" height="193" alt="Hacienda Lagunillas, Grupo Villa">
-  <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l9 9 16-19" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <h1><b id="quien"></b>, ya estás en el sorteo</h1>
-  <p>Conoce Maita y síguenos en Instagram.</p>
-  <a class="btn" href="https://maita.cl">Visitar maita.cl</a>
-  <a class="btn b2" href="https://www.instagram.com/maita.lasmostazas/">Ver Instagram de Maita</a>
-  <button type="button" class="lnk otro" id="otro">Inscribir a otra persona</button>
-  <img class="mt" src="/sorteo/img/logo-blanco.webp" width="322" height="192" alt="Maita, Playa Las Mostazas">
+  <div class="m">
+    <video id="vid" src="/sorteo/img/ola.mp4" poster="/sorteo/img/ola.webp" width="640" height="800" muted loop playsinline preload="none" aria-label="Olas y aves en la playa de Maita"></video>
+    <img src="/sorteo/img/fc5.webp" width="700" height="875" alt="Ave en la orilla">
+    <img src="/sorteo/img/playaaves.webp" width="900" height="608" alt="Pilpilenes en la playa">
+  </div>
+  <a class="btn" href="https://maita.cl">Conoce Maita en maita.cl</a>
 </main>
 <script>
 (function(){
 var API='https://maita-crm.vercel.app/api/lead',SORTEO='Sorteo Camping Morrillos';
-var f=document.getElementById('f'),$=function(i){return document.getElementById(i)},pasaporte=false;
-function limpio(v){return v.replace(/[^0-9kK]/g,'').toUpperCase()}
-function fmt(v){v=limpio(v);if(v.length<2)return v;return v.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'-'+v.slice(-1)}
-function rutOk(v){v=limpio(v);if(!/^\d{7,8}[0-9K]$/.test(v))return false;var s=0,m=2;for(var i=v.length-2;i>=0;i--){s+=v[i]*m;m=m===7?2:m+1}var d=11-s%11;return v.slice(-1)===(d===11?'0':d===10?'K':String(d))}
-f.rut.addEventListener('blur',function(){if(!pasaporte)f.rut.value=fmt(f.rut.value)});
-function modo(p){pasaporte=p;f.rut.value='';$('rl').textContent=p?'Pasaporte o documento':'RUT';f.rut.placeholder=p?'':'12.345.678-9';$('pas').textContent=p?'Tengo RUT chileno':'No tengo RUT chileno';err('rut','')}
-$('pas').onclick=function(){modo(!pasaporte);f.rut.focus()};
+var f=document.getElementById('f'),$=function(i){return document.getElementById(i)};
 function err(n,t){$('e-'+n).textContent=t;f[n].setAttribute('aria-invalid',t?'true':'false');return !t}
 function val(n){return f[n].value.trim().replace(/\s+/g,' ')}
 function revisar(){
   var r=[['nombre',val('nombre').length>1?'':'Escribe tu nombre'],['apellido',val('apellido').length>1?'':'Escribe tu apellido'],
-  ['email',/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(val('email'))?'':'Revisa tu email'],
-  ['rut',pasaporte?(val('rut').length>4?'':'Escribe tu documento'):(rutOk(f.rut.value)?'':'Revisa tu RUT, no es válido')]],malo;
+  ['email',/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(val('email'))?'':'Revisa tu email']],malo;
   r.forEach(function(x){if(!err(x[0],x[1])&&!malo)malo=x[0]});
   if(malo)f[malo].focus();return !malo}
 function enviar(d,n){
@@ -132,18 +96,19 @@ function enviar(d,n){
   .then(function(){clearTimeout(t)},function(e){clearTimeout(t);if(n>0)return new Promise(function(s){setTimeout(s,1500)}).then(function(){return enviar(d,n-1)});throw e})}
 f.addEventListener('submit',function(e){
   e.preventDefault();$('falla').textContent='';if($('env').disabled||!revisar())return;
-  var doc=pasaporte?val('rut').toUpperCase():fmt(f.rut.value),nom=val('nombre')+' '+val('apellido'),resp={};
-  // La clave lleva el documento: si dos personas comparten email, el CRM las une en una ficha pero conserva ambas inscripciones.
-  resp[SORTEO+' · '+doc]=nom+' · '+val('email')+' · quiere información: '+(f.info.checked?'sí':'no');
-  var d={nombre:nom,email:val('email'),rut:doc,campana:SORTEO,utm_source:'evento',utm_medium:'qr',utm_campaign:SORTEO,respuestas:resp,acepta:f.info.checked,pagina:'/sorteo',empresa:f.empresa.value,
+  var nom=val('nombre')+' '+val('apellido'),resp={};
+  // La clave lleva el nombre: si dos personas comparten email, el CRM las une en una ficha pero conserva ambas inscripciones.
+  resp['Sorteo · '+nom]=val('email')+' · quiere información: '+(f.info.checked?'sí':'no');
+  var d={nombre:nom,email:val('email'),campana:SORTEO,utm_source:'evento',utm_medium:'qr',utm_campaign:SORTEO,respuestas:resp,acepta:f.info.checked,pagina:'/sorteo',empresa:f.empresa.value,
     mensaje:'Inscripción al sorteo de 5 premios de Camping Morrillos. '+(f.info.checked?'Aceptó recibir información de Maita.':'NO aceptó recibir información: contactar solo por el sorteo.')};
   $('env').disabled=true;$('env').textContent='Guardando…';
   enviar(d,2).then(function(){$('quien').textContent=val('nombre');ver(true);try{history.pushState({p:2},'')}catch(x){}})
   .catch(function(){$('falla').textContent='No pudimos guardar tu registro. Revisa tu conexión y toca el botón otra vez.'})
   .then(function(){$('env').disabled=false;$('env').textContent='Inscribirme'})});
-function ver(dos){$('p1').hidden=dos;$('p2').hidden=!dos;window.scrollTo(0,0);if(dos)$('p2').focus({preventScroll:true});else{f.reset();modo(false)}}
+function ver(dos){document.body.className=dos?'dos':'';var v=$('vid');if(dos){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){v.controls=true})}else v.pause();$('p1').hidden=dos;$('p2').hidden=!dos;window.scrollTo(0,0);if(dos)$('p2').focus({preventScroll:true});else f.reset()}
 window.addEventListener('popstate',function(){if($('p1').hidden)ver(false)});
-$('otro').onclick=function(){ver(false)};
+// El video se descarga mientras la persona escribe, para que parta al instante en la segunda página.
+f.addEventListener('focusin',function(){var v=$('vid');if(v.preload!=='auto'){v.preload='auto';v.load()}});
 })();
 </script>
 </body>
