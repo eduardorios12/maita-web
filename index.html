@@ -300,7 +300,7 @@ footer nav a{text-decoration:none}
 /* recorrido */
 .rec{position:relative;height:430vh;background:#d9d3c2}
 .rs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.tv{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tv>*{position:absolute;opacity:0;max-width:none;object-fit:fill}.rs canvas{opacity:0;position:absolute;inset:0;width:100%;height:100%;display:block}
+.tomas{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tomas>*{position:absolute;opacity:0;max-width:none;object-fit:fill}.rs canvas{opacity:0;position:absolute;inset:0;width:100%;height:100%;display:block}
 .rb{position:absolute;left:0;right:0;top:clamp(108px,17svh,170px);padding:0 max(6vw,22px);text-align:center;color:#20313c;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1);pointer-events:none}
 .rb.on{opacity:1;transform:none}.rb.on a{pointer-events:auto}
 .rb h2{font-weight:200;font-size:clamp(30px,4.6vw,68px);letter-spacing:.1em;line-height:1.08}
@@ -528,7 +528,7 @@ html.en360{overflow:hidden!important}
     <div class="mos">
       <a class="tile t1" href="#atributos"><img src="img/adm2.webp" alt="" loading="lazy" decoding="async"><span>La playa</span></a>
       <a class="tile t2" href="#contacto"><img src="img/flor.webp" style="object-position:72% 50%" alt="" loading="lazy" decoding="async"><span>Visítanos</span></a>
-      <a class="tile t3" href="#sitios"><img src="img/brochure.webp" alt="" loading="lazy" decoding="async"><span>Sitios en 360°</span></a>
+      <a class="tile t3" data-tour aria-haspopup="dialog" href="https://lanube360.com/maita/" target="_blank" rel="noopener"><img src="img/brochure.webp" alt="" loading="lazy" decoding="async"><span>Sitios en 360°</span></a>
       <a class="tile t4" href="#quienes"><img src="img/s1.webp" alt="" loading="lazy" decoding="async"><span>La entrevista</span></a>
       <a class="tile t5" href="img/brochure-maita.pdf" target="_blank" rel="noopener"><img src="img/guanaq.webp" style="object-position:50% 60%" alt="" loading="lazy" decoding="async"><span>Brochure</span></a>
       <a class="tile t6" href="#preguntas"><img src="img/ninos.webp" alt="" loading="lazy" decoding="async"><span>Preguntas</span></a>
@@ -779,7 +779,7 @@ const SX=[143.0,149.3,155.6,161.9,168.2,174.5,180.8,187.1,193.4,199.7,206.0,212.
 const fr=p=>cl(p/PF)*A0,inv=v=>v<=A0?v/A0*PF:PF+(v-A0)/(N-1-A0)*(1-PF);
 const mk=()=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.oncanplay=v.onplaying=v.onended=()=>go();return v};
 const vs=mk(),vm=mk();vm.loop=true;let vk='',va=0,vt=0,fase=0,llego=false; // fase 1: sale; fase 2: mar
-const tv=document.createElement('div');tv.className='tv';tv.setAttribute('aria-hidden','true');cv.after(tv);for(const v of[vs,vm]){v.tabIndex=-1;v.disablePictureInPicture=v.disableRemotePlayback=true}tv.append(vs,vm);let directo=true;
+const tv=document.createElement('div');tv.className='tomas';tv.setAttribute('aria-hidden','true');cv.after(tv);for(const v of[vs,vm]){v.tabIndex=-1;v.disablePictureInPicture=v.disableRemotePlayback=true}tv.append(vs,vm);let directo=true;
 const op=(e,x)=>{if(e&&e.o!==x){e.o=x;e.style.opacity=x}};
 // capa(): qué se ve encima del lienzo; el mar queda sobre la casa para que el paso no parpadee
 const capa=()=>{const d=directo?va:0,m=fase===2&&!vm.paused&&vm.currentTime>0;op(vm,!vsmal&&m?d:0);op(vs,vsmal?0:d);op(playa,vsmal?d:0)};
