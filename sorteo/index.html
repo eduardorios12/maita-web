@@ -28,6 +28,9 @@ h1 b{font-weight:700;font-style:italic}
 .card{position:relative;background:#fff;margin:-56px 16px 32px;padding:24px 20px;box-shadow:0 10px 34px rgba(8,52,84,.18)}
 label.c{display:block;font-weight:600;font-size:14px;margin-bottom:12px}
 label.c input{display:block;width:100%;margin-top:6px;height:50px;padding:0 14px;font:400 17px Montserrat,system-ui,sans-serif;color:#17323f;border:1px solid #9db3bc;border-radius:0;background:#fff;-webkit-appearance:none;appearance:none}
+.tel{display:flex;margin-top:6px}
+.tel b{flex:none;display:flex;align-items:center;height:50px;padding:0 12px;background:#e6eef1;border:1px solid #9db3bc;border-right:0;font-weight:600;font-size:17px;color:#083454}
+label.c .tel input{margin:0;flex:1;min-width:0}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--dor);outline-offset:2px}
 input[aria-invalid=true]{border:2px solid #b3261e!important}
 .err{display:block;color:#b3261e;font-weight:500;font-size:13.5px;margin-top:5px}
@@ -63,6 +66,7 @@ body.dos{background:#083454}
   <form id="f" novalidate>
     <label class="c">Nombre<input name="nombre" autocomplete="given-name" autocapitalize="words" maxlength="38" aria-describedby="e-nombre"><span class="err" id="e-nombre"></span></label>
     <label class="c">Apellido<input name="apellido" autocomplete="family-name" autocapitalize="words" maxlength="40" aria-describedby="e-apellido"><span class="err" id="e-apellido"></span></label>
+    <label class="c">WhatsApp o teléfono celular<span class="tel"><b>+56 9</b><input name="fono" type="tel" inputmode="tel" autocomplete="tel" placeholder="1234 5678" aria-describedby="e-fono"></span><span class="err" id="e-fono"></span></label>
     <label class="c">Email<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="90" aria-describedby="e-email"><span class="err" id="e-email"></span></label>
     <label class="c">RUT<input name="rut" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="12.345.678-9" maxlength="14" aria-describedby="e-rut"><span class="err" id="e-rut"></span></label>
     <div class="hp" aria-hidden="true"><input name="empresa" tabindex="-1" autocomplete="off"></div>
@@ -91,10 +95,16 @@ function limpio(v){return v.replace(/[^0-9kK]/g,'').toUpperCase()}
 function fmt(v){v=limpio(v);if(v.length<2)return v;return v.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'-'+v.slice(-1)}
 function rutOk(v){v=limpio(v);if(!/^\d{7,8}[0-9K]$/.test(v))return false;var s=0,m=2;for(var i=v.length-2;i>=0;i--){s+=v[i]*m;m=m===7?2:m+1}var d=11-s%11;return v.slice(-1)===(d===11?'0':d===10?'K':String(d))}
 f.rut.addEventListener('blur',function(){f.rut.value=fmt(f.rut.value)});
+// El +56 9 ya está puesto: si se pega, se autocompleta o se escribe el número entero, se quita el prefijo repetido.
+function cel(v){v=v.replace(/\D/g,'').replace(/^0+/,'');if(v.length>9)v=v.replace(/^56/,'');return v.length===9&&v[0]==='9'?v.slice(1):v}
+function fmtCel(){var v=cel(f.fono.value);f.fono.value=v.length===8?v.slice(0,4)+' '+v.slice(4):v}
+f.fono.addEventListener('input',function(){if(f.fono.value.replace(/\D/g,'').length>8&&cel(f.fono.value).length===8)fmtCel()});
+f.fono.addEventListener('blur',fmtCel);
 function err(n,t){$('e-'+n).textContent=t;f[n].setAttribute('aria-invalid',t?'true':'false');return !t}
 function val(n){return f[n].value.trim().replace(/\s+/g,' ')}
 function revisar(){
   var r=[['nombre',val('nombre').length>1?'':'Escribe tu nombre'],['apellido',val('apellido').length>1?'':'Escribe tu apellido'],
+  ['fono',cel(f.fono.value).length===8?'':'Escribe los 8 números que siguen al +56 9'],
   ['email',/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(val('email'))?'':'Revisa tu email'],
   ['rut',rutOk(f.rut.value)?'':'Revisa tu RUT, no es válido']],malo;
   r.forEach(function(x){if(!err(x[0],x[1])&&!malo)malo=x[0]});
@@ -106,10 +116,10 @@ function enviar(d,n){
   .then(function(){clearTimeout(t)},function(e){clearTimeout(t);if(n>0)return new Promise(function(s){setTimeout(s,1500)}).then(function(){return enviar(d,n-1)});throw e})}
 f.addEventListener('submit',function(e){
   e.preventDefault();$('falla').textContent='';if($('env').disabled||!revisar())return;
-  var doc=fmt(f.rut.value),nom=val('nombre')+' '+val('apellido'),resp={};
+  var doc=fmt(f.rut.value),tel=cel(f.fono.value),nom=val('nombre')+' '+val('apellido'),resp={};
   // La clave lleva el RUT: si dos personas comparten email, el CRM las une en una ficha pero conserva ambas inscripciones.
-  resp[SORTEO+' · '+doc]=nom+' · '+val('email')+' · quiere información: '+(f.info.checked?'sí':'no');
-  var d={nombre:nom,email:val('email'),rut:doc,campana:SORTEO,utm_source:'evento',utm_medium:'qr',utm_campaign:SORTEO,respuestas:resp,acepta:f.info.checked,pagina:'/sorteo',empresa:f.empresa.value,
+  resp[SORTEO+' · '+doc]=nom+' · '+val('email')+' · +569'+tel+' · quiere información: '+(f.info.checked?'sí':'no');
+  var d={nombre:nom,telefono:'+569'+tel,email:val('email'),rut:doc,campana:SORTEO,utm_source:'evento',utm_medium:'qr',utm_campaign:SORTEO,respuestas:resp,acepta:f.info.checked,pagina:'/sorteo',empresa:f.empresa.value,
     mensaje:'Inscripción al sorteo de 5 premios de Camping Morrillos. '+(f.info.checked?'Aceptó recibir información de Maita.':'NO aceptó recibir información: contactar solo por el sorteo.')};
   $('env').disabled=true;$('env').textContent='Guardando…';
   enviar(d,2).then(function(){$('quien').textContent=val('nombre');ver(true);try{history.pushState({p:2},'')}catch(x){}})
